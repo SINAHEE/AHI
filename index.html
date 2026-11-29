@@ -275,6 +275,62 @@
   .dopa-cap::after{content:"↗"; color:var(--gr); margin-left:8px}
   .dopa-cap span{margin-left:auto; font-family:var(--f-ko); font-size:12.5px; letter-spacing:.04em; color:var(--gr)}
 
+  .tk.hb .av{position:relative; box-shadow:0 0 0 2px var(--red), 0 0 18px #d42a3266}
+  .tk.hb .av::after{content:"夫"; position:absolute; top:4px; right:4px; width:22px; height:22px; display:grid; place-items:center; background:var(--red); color:#fff; font-family:var(--f-title); font-weight:800; font-size:12px; transform:rotate(6deg)}
+  .tk.hb b{color:var(--wh)}
+  .tk.hb > span:last-child{display:inline-block; margin-top:2px; padding:2px 7px; background:var(--red); color:#fff; font-family:var(--f-ko); font-weight:700; font-size:11.5px; letter-spacing:.02em}
+  /* 전처 강조 */
+  .dopa.ex{margin-top:46px; padding:18px 14px 6px; background:linear-gradient(#1a0c0e,#120a0b); border-top:2px solid var(--red); box-shadow:inset 0 0 0 1px #d42a3233}
+  .ex-frame .dopa-img{position:relative}
+  .ex-sub{position:absolute; z-index:2; left:10px; right:10px; bottom:10px; display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; pointer-events:none}
+  .ex-sub::before{content:""; position:absolute; inset:-30px -10px -10px; z-index:-1; background:linear-gradient(#0000,#000c)}
+  .ex-sub span[lang]{font-family:var(--f-ja); font-size:14px; text-shadow:0 1px 6px #000}
+  .ex-sub span:not([lang]){font-size:12px; color:#f2e6a6; text-shadow:0 1px 6px #000}
+  .ex-sep{display:flex; align-items:center; gap:12px; margin:40px 0 8px; color:var(--gr2); font-size:10px}
+  .ex-sep::before,.ex-sep::after{content:""; flex:1; height:1px; background:#ffffff1a}
+  .ex-label{display:flex; align-items:center; gap:10px; margin-bottom:12px; font-family:var(--f-bill); font-weight:500; font-size:12px; letter-spacing:.3em; color:var(--red)}
+  .ex-label span[lang]{font-family:var(--f-title); font-weight:800; letter-spacing:.2em; color:var(--wh)}
+  .ex-label::before,.ex-label::after{content:""; height:1px; background:linear-gradient(90deg,var(--red),#0000); flex:1}
+  .ex-label::before{background:linear-gradient(270deg,var(--red),#0000)}
+  .ex-frame{position:relative; display:block; padding:8px; border:1px solid #d42a3280; box-shadow:8px 8px 0 -1px #d42a3226}
+  .ex-frame .dopa-img{filter:saturate(.75)}
+  .dopa.ex:hover .ex-frame .dopa-img,.dopa.ex:active .ex-frame .dopa-img{filter:none}
+  .ex-crack{position:absolute; inset:0; width:100%; height:100%; z-index:2; pointer-events:none}
+  .ex-stamp{position:absolute; z-index:3; right:-6px; bottom:-14px; width:64px; height:64px; display:grid; place-items:center; border:3px double var(--red); border-radius:50%; background:#0a0a0bcc; color:var(--red); font-family:var(--f-title); font-weight:800; font-size:18px; letter-spacing:.05em; transform:rotate(-14deg); box-shadow:0 0 0 2px #0a0a0b}
+  .dopa.ex.in .ex-stamp{animation:stamp .5s .5s cubic-bezier(.2,1.6,.4,1) both}
+  @keyframes stamp{from{transform:rotate(-14deg) scale(2.2); opacity:0}to{transform:rotate(-14deg) scale(1); opacity:1}}
+  .ex-c{position:absolute; width:14px; height:14px; border:2px solid var(--red)}
+  .ex-c.tl{top:-2px; left:-2px; border-right:0; border-bottom:0} .ex-c.tr{top:-2px; right:-2px; border-left:0; border-bottom:0}
+  .ex-c.bl{bottom:-2px; left:-2px; border-right:0; border-top:0} .ex-c.br{bottom:-2px; right:-2px; border-left:0; border-top:0}
+  .dopa.ex .dopa-cap{padding-top:18px}
+  .dopa.ex .dopa-cap b{font-size:24px}
+  .dopa.ex .dopa-cap span{color:var(--red)}
+  .ex-quote{display:flex; flex-direction:column; gap:2px; padding:12px 0 4px; text-align:center}
+  .ex-quote span[lang]{font-family:var(--f-ja); font-size:14px}
+  .ex-quote span:not([lang]){font-size:12.5px; color:#f2e6a6}
+
+  /* 엇갈린 첫사랑 · 청량한 여름 */
+  .hatsu{position:relative; display:flex; flex-direction:column; gap:14px; margin-top:8px; padding:18px 18px 16px; text-decoration:none; color:#14324a; overflow:hidden;
+    background:linear-gradient(180deg,#bfe6f7 0%,#e8f7fb 55%,#ffffff 100%); box-shadow:0 20px 40px -24px #000}
+  .hatsu::before{content:""; position:absolute; left:-10%; right:-10%; bottom:44px; height:60px; background:radial-gradient(40px 18px at 20% 60%,#fff 98%,#0000),radial-gradient(56px 22px at 32% 50%,#fff 98%,#0000),radial-gradient(44px 18px at 76% 55%,#fff 98%,#0000),radial-gradient(60px 24px at 88% 45%,#fff 98%,#0000); opacity:.8; animation:cloud 30s linear infinite}
+  @keyframes cloud{to{transform:translateX(-12%)}}
+  .h-top{position:relative; display:flex; justify-content:space-between; font-family:var(--f-bill); font-size:11px; letter-spacing:.35em; color:#2f8fc2}
+  .h-top span[lang]{font-family:var(--f-title); font-weight:800; letter-spacing:.2em; color:#14324a}
+  .still-old{position:relative; display:block; margin:0 -6px; aspect-ratio:1216/832; overflow:hidden; background:#cfeaf5; border:6px solid #fff; box-shadow:0 12px 24px -14px #2f8fc299; transform:rotate(-1.2deg)}
+  .so-img{position:absolute; inset:0; display:block}
+  .so-img img{width:100%; height:100%; object-fit:cover; object-position:50% 40%; filter:brightness(1.08) saturate(.9) contrast(.95) hue-rotate(-6deg)}
+  .still-old::before{content:""; position:absolute; inset:0; z-index:1; pointer-events:none; background:linear-gradient(180deg,#a6dcf555,#0000 45%), linear-gradient(0deg,#ffffff30,#0000 40%); mix-blend-mode:screen}
+  .so-light{position:absolute; z-index:2; top:-30%; right:-20%; width:80%; height:120%; pointer-events:none; background:radial-gradient(closest-side,#fffbe6cc,#fff6d040 45%,#0000); mix-blend-mode:screen; animation:flare 6s ease-in-out infinite}
+  @keyframes flare{50%{opacity:.6; transform:translateX(-6%)}}
+  .so-meta{position:absolute; z-index:6; top:8px; left:10px; right:10px; display:flex; justify-content:space-between; font-family:var(--f-mono); font-size:11px; font-weight:400; letter-spacing:.15em; color:#fff; text-shadow:0 1px 0 #0b2a40,1px 0 0 #0b2a40,-1px 0 0 #0b2a40,0 -1px 0 #0b2a40}
+  .so-sub{position:absolute; z-index:6; left:0; right:0; bottom:0; padding:30px 12px 12px; background:linear-gradient(#0000,#0b2a4099 60%); display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center}
+  .so-sub span[lang]{font-family:var(--f-ja); font-weight:700; font-size:16px; color:#fff; text-shadow:0 1px 0 #0b2a40,1px 0 0 #0b2a40,-1px 0 0 #0b2a40,0 -1px 0 #0b2a40}
+  .so-sub span:not([lang]){font-weight:700; font-size:13px; color:#fff4a8; text-shadow:0 1px 0 #0b2a40,1px 0 0 #0b2a40,-1px 0 0 #0b2a40,0 -1px 0 #0b2a40}
+  .h-cap{position:relative; display:flex; align-items:baseline; justify-content:space-between; padding-top:4px}
+  .h-cap b{font-family:var(--f-title); font-weight:800; font-size:22px; color:#14324a}
+  .h-cap span{font-size:12.5px; color:#2f8fc2}
+  @media (prefers-reduced-motion: reduce){ .hatsu::before,.so-light{animation:none} }
+
   /* 마무리 */
   .end{position:relative; padding:90px 20px calc(env(safe-area-inset-bottom) + 110px); text-align:center; overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center}
   .end > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% 40%; opacity:.28; filter:blur(2px)}
@@ -351,9 +407,9 @@
       <figure class="wed-hero rv"><img src="wed2.webp" alt="나란히 누운 네코마타와 도깨비" loading="lazy">
         <figcaption class="wsub"><span class="ja" lang="ja">……旦那？ うん、鬼。角、触ると怒るよ。</span><span class="ko">…남편? 응, 도깨비. 뿔 만지면 화낸다?</span></figcaption></figure>
       <div class="wed-owners rv">
-        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 · OWNER</span></div>
+        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 아히 · OWNER</span></div>
         <i aria-hidden="true">×</i>
-        <div><small lang="ja">鬼</small><b>허거덩</b><span>도깨비 · OWNER</span></div>
+        <div><small lang="ja">鬼</small><b>허거덩</b><span>도깨비 토우마 · OWNER</span></div>
       </div>
       <figure class="wed-still rv"><img src="wed1.webp" alt="달 아래에서 도깨비를 끌어안은 네코마타" loading="lazy">
         <figcaption class="wsub"><span class="ja" lang="ja">逃げないでよ。……あたし、しつこいから。</span><span class="ko">도망치지 마. …나, 끈질기거든.</span></figcaption></figure>
@@ -377,7 +433,7 @@
         <span class="loc">SEOUL · <span lang="ja">非常階段</span> 비상구</span>
         <figcaption class="wsub"><span class="ja" lang="ja">……電話？ 旦那から。出なくていいよ。</span><span class="ko">…전화? 남편한테서. 안 받아도 돼.</span></figcaption></figure>
       <div class="wed-owners rv">
-        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 · OWNER</span></div>
+        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 아히 · OWNER</span></div>
         <i aria-hidden="true">×</i>
         <a class="own-link" href="https://4hy2oi.luv3r.me" target="_blank" rel="noopener"><small lang="ja">愛人</small><b>공</b><span>4hy2oi.luv3r.me ↗</span></a>
       </div>
@@ -395,7 +451,7 @@
         <span class="loc">SEOUL · <span lang="ja">密会</span> 밀회</span>
         <figcaption class="wsub"><span class="ja" lang="ja">しーっ。……旦那には、内緒。</span><span class="ko">쉿. …남편한텐 비밀.</span></figcaption></figure>
       <div class="wed-owners rv">
-        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 · OWNER</span></div>
+        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 아히 · OWNER</span></div>
         <i aria-hidden="true">×</i>
         <a class="own-link" href="https://m6yo.luv3r.me/" target="_blank" rel="noopener"><small lang="ja">愛人</small><b>마요</b><span>m6yo.luv3r.me ↗</span></a>
       </div>
@@ -411,6 +467,18 @@
     <section class="page sec" id="thanks" aria-label="스페셜 땡스, 트친">
       <div class="sh rv"><b>SPECIAL THANKS</b><span lang="ja">縁側の常連たち</span><p>툇마루에 자주 오는 단골들. 누르면 찾아갈 수 있어.</p></div>
       <nav class="thanks" id="thanksList" aria-label="트친 링크"></nav>
+      <a class="dopa ex rv" href="https://ttyobi030.luv3r.me/" target="_blank" rel="noopener">
+        <span class="ex-label"><span>EX-WIFE</span><span lang="ja">元妻</span></span>
+        <span class="ex-frame">
+          <span class="dopa-img" style="aspect-ratio:1216/832"><img src="tyobi_wide2.webp" alt="" loading="lazy">
+            <span class="ex-sub"><span lang="ja">……今さら何の用？</span><span>…이제 와서 무슨 볼일인데?</span></span>
+          </span>
+          <span class="ex-stamp" lang="ja">離縁</span>
+          <i class="ex-c tl"></i><i class="ex-c tr"></i><i class="ex-c bl"></i><i class="ex-c br"></i>
+        </span>
+        <span class="dopa-cap"><b>툐비</b><span>이혼한 전처</span></span>
+      </a>
+      <div class="ex-sep" aria-hidden="true"><span>◆</span></div>
       <a class="dopa rv" href="https://jmj.luv3r.me/" target="_blank" rel="noopener">
         <span class="dopa-img"><img src="dopamine.webp" alt="" loading="lazy"></span>
         <span class="dopa-cap"><b>도파민중독</b><span>불륜녀</span></span>
@@ -418,6 +486,16 @@
       <a class="dopa rv" href="https://ppiyak_boss.luv3r.me/" target="_blank" rel="noopener" style="margin-top:22px">
         <span class="dopa-img"><img src="ppiyak.webp" alt="" loading="lazy"></span>
         <span class="dopa-cap"><b>삐약</b><span>나의 대장님</span></span>
+      </a>
+      <div class="ex-sep" aria-hidden="true"><span>◆</span></div>
+      <a class="hatsu rv" href="https://hangya818.luv3r.me/" target="_blank" rel="noopener">
+        <span class="h-top"><span>FIRST LOVE</span><span lang="ja">初恋 · すれ違い</span></span>
+        <span class="still-old">
+          <span class="so-img"><img src="hangya_still.webp" alt="" loading="lazy"></span>
+          <span class="so-meta" aria-hidden="true"><span>'09 SUMMER</span><span>DAY 1</span></span>
+          <span class="so-sub"><span lang="ja">……あの時、ちゃんと言えばよかった。</span><span>…그때 제대로 말할 걸 그랬어.</span></span>
+        </span>
+        <span class="h-cap"><b>항야</b><span>엇갈린 첫사랑 ↗</span></span>
       </a>
     </section>
 
@@ -574,8 +652,8 @@ red lips, teeth, open mouth, smile</pre>
   const couples=[
     { id:'wolha', title:'月玲', ko:'월령', en:'WOLRYEONG', pp:'50% 50%', poster:'dream_moon.webp', still:'dream_frame.webp',
       tag:'代わりに、お前の持つ全てを我に捧げよ。', tagKo:'대신 네가 가진 모든 것을 내게 바쳐.',
-      a:{n:'월하', ja:'月下', role:'羊の神 · 양의 신', img:'wolha.webp'},
-      b:{n:'이령', ja:'イリョン', role:'その花嫁 · 그의 신부', img:'iryeong.webp'},
+      a:{n:'월하', ja:'月下', role:'드림캐 · 羊の神 · 양의 신', img:'wolha.webp'},
+      b:{n:'이령', ja:'イリョン', role:'드림주 · その花嫁 · 그의 신부', img:'iryeong.webp'},
       note:{ja:'愛する人の帰還を願った彼女は、羊の花嫁となった。', ko:'사랑하는 이의 귀환을 바랐던 그녀는, 양의 신부가 되었다.'},
       lines:[
         ['b','結界を解いていただけます？毎日あなたの顔を見ていると、吐き気がするんです。','결계 좀 풀어주시겠어요? 당신 얼굴을 매일 보니 구역질이 나서요.'],
@@ -586,10 +664,10 @@ red lips, teeth, open mouth, smile</pre>
         ['a','泣くな。お前の望んだ願いは、もう叶ったではないか。','울지 마라. 네가 원했던 소원은 이미 이루어졌잖느냐.']
       ]}
   ];
-  $('#menuCouples').innerHTML=couples.map(c=>`<button class="item" type="button" data-to="cp-${c.id}"><b>SPIN-OFF · ${c.en}</b><span>${c.ko}</span></button>`).join('');
+  $('#menuCouples').innerHTML=couples.map(c=>`<button class="item" type="button" data-to="cp-${c.id}"><b>DREAM · ${c.en}</b><span>드림 · ${c.ko}</span></button>`).join('');
   $('#coupleList').innerHTML=couples.map((c,ci)=>`<section class="page sec" id="cp-${c.id}" aria-label="스핀오프 ${c.ko}"><article class="couple" data-c="${ci}">
     <div class="poster rv" style="--pp:${c.pp}"><img src="${c.poster}" alt="" loading="lazy">
-      <div class="pt"><small>SPIN-OFF · ${String(ci+1).padStart(2,'0')}</small><span class="tg" lang="ja">「${c.tag}」</span><span class="tgk">${c.tagKo}</span></div>
+      <div class="pt"><small>DREAM · 드림</small><span class="tg" lang="ja">「${c.tag}」</span><span class="tgk">${c.tagKo}</span></div>
       <div class="pb"><h3 lang="ja">${c.title}</h3><span class="ko-t">${c.a.n} × ${c.b.n}</span></div>
     </div>
     <div class="pair rv"><figure><img src="${c.a.img}" alt="${c.a.n}" loading="lazy"><figcaption><b>${c.a.n}</b><small lang="ja">${c.a.role}</small></figcaption></figure><figure><img src="${c.b.img}" alt="${c.b.n}" loading="lazy"><figcaption><b>${c.b.n}</b><small lang="ja">${c.b.role}</small></figcaption></figure></div>
@@ -610,23 +688,23 @@ red lips, teeth, open mouth, smile</pre>
 
   /* ── 스페셜 땡스 ── */
   const guests=[
-    {n:'툐비', id:'ttyobi030.luv3r.me', u:'https://ttyobi030.luv3r.me/', img:'tyobi_pal.jpg'},
     {n:'코이', id:'10x04heaven.luv3r.me', u:'https://10x04heaven.luv3r.me/', img:'koi_pal.jpg'},
     {n:'S', id:'dearsevero.luv3r.me', u:'https://dearsevero.luv3r.me/', img:'pal4b.jpg'},
     {n:'오니루', id:'@onirurr', u:'https://x.com/onirurr', img:'pal7.jpg'},
-    {n:'항야', id:'hangya818.luv3r.me', u:'https://hangya818.luv3r.me/', img:'pal8.jpg'},
     {n:'월영', id:'wolyeong_.luv3r.me', u:'https://wolyeong_.luv3r.me/', img:'pal11.jpg'},
     {n:'지누', id:'@jikiki_5', u:'https://x.com/jikiki_5', img:'pal_jinu.jpg'},
     {n:'시엘', id:'blue_ciels.luv3r.me', u:'https://blue_ciels.luv3r.me/', img:'ciel_pal.jpg'},
-    {n:'루', id:'ru_mini.luv3r.me', u:'https://ru_mini.luv3r.me/', img:'pal_ru.jpg'}
+    {n:'루', id:'ru_mini.luv3r.me', u:'https://ru_mini.luv3r.me/', img:'pal_ru.jpg'},
+    {n:'영일', id:'0x206f-archive.vercel.app', u:'https://0x206f-archive.vercel.app/', img:'yeongil_pal.jpg'},
+    {n:'허거덩', id:'남편 토우마', u:'https://x.com/ouoeeee0', img:'husband_pal.jpg', husband:1}
   ];
-  $('#thanksList').innerHTML=guests.map(g=>`<a class="tk rv" href="${g.u}" target="_blank" rel="noopener"><span class="av"><img src="${g.img}" alt="" loading="lazy"${g.img==='gong2.webp'?' style="object-position:50% 14%"':''}></span><b>${g.n}</b><span>${g.id}</span></a>`).join('');
+  $('#thanksList').innerHTML=guests.map(g=>{ const inner=`<span class="av"><img src="${g.img}" alt="" loading="lazy"></span><b>${g.n}</b><span>${g.id}</span>`; const cls='tk rv'+(g.husband?' hb':''); return g.u?`<a class="${cls}" href="${g.u}" target="_blank" rel="noopener">${inner}</a>`:`<div class="${cls}">${inner}</div>`; }).join('');
 
   /* ── 이동 · 메뉴 · 나타나기 ── */
   const menu=$('#menu');
   $('#menuBtn').addEventListener('click',()=>{ menu.classList.add('on'); $('#menuClose').focus(); });
   $('#menuClose').addEventListener('click',()=>{ menu.classList.remove('on'); $('#menuBtn').focus(); });
-  const pages=$$('.page'), names=pages.map(p=>p.id==='top'?'KEY VISUAL':p.id==='end'?'FIN':p.id.startsWith('cp-')?'SPIN-OFF':(p.querySelector('.sh b')?.textContent||p.id).toUpperCase());
+  const pages=$$('.page'), names=pages.map(p=>p.id==='top'?'KEY VISUAL':p.id==='end'?'FIN':p.id.startsWith('cp-')?'DREAM':(p.querySelector('.sh b')?.textContent||p.id).toUpperCase());
   const pgDots=$('#pgDots'), pgName=$('#pgName'), pgPrev=$('#pgPrev'), pgNext=$('#pgNext'), nav=$('#nav');
   pgDots.innerHTML=pages.map(()=>'<i></i>').join('');
   const dots=[...pgDots.children]; let cur=-1;
