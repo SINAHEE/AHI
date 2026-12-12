@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>映画『猫又屋敷』公式サイト</title>
+<title>HOW TO RAISE AHI</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Oswald:wght@300;500&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Oswald:wght@300;500&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
 <style>
   /* VOICE  지금 개봉하는 일본 영화의 공식 사이트. 나른한 주인공이 자막으로 말을 건다
      IDEA   극장 포스터와 공식 사이트: 키 비주얼 → 스틸 → 캐릭터 → 커플 스핀오프 → 스페셜 땡스 → 빌링 블록
@@ -72,7 +72,7 @@
   .kv{position:relative; overflow:hidden; background:#000}
   .kv > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; scale:1.06}
   @keyframes kvIn{from{opacity:0; scale:1.18}to{opacity:1; scale:1.06}}
-  .kv > img{object-position:30% 45%; animation:kvIn 2.6s cubic-bezier(.2,.7,.2,1) both, drift 24s 2.6s ease-in-out infinite alternate}
+  .kv > img{object-position:60% 40%; animation:kvIn 2.6s cubic-bezier(.2,.7,.2,1) both, drift 24s 2.6s ease-in-out infinite alternate}
   @keyframes drift{from{translate:0 0}to{translate:-2% -1.5%}}
   .kv::before{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(180deg,#0a0a0bb3 0%,#0a0a0b26 18%,#0000 34%,#0000 46%,#0a0a0bb3 64%,#0a0a0bf2 80%,var(--bk) 100%)}
   .kv-shade{position:absolute; z-index:1; inset:0; background:radial-gradient(60% 45% at 0% 22%,#0a0a0ba6,#0000 100%)}
@@ -125,6 +125,7 @@
   .off:hover,.off:active{color:var(--bk)}
   .off > *{position:relative}
   .off span{font-family:var(--f-bill); font-size:13px; letter-spacing:.08em; line-height:1.3}
+  .official .off:last-child:nth-child(odd){grid-column:1/-1}
   .off small{display:block; font-family:var(--f-ko); font-size:11.5px; opacity:.7; letter-spacing:0}
 
   /* 스틸 캐러셀 */
@@ -212,7 +213,10 @@
   .poster{position:relative; aspect-ratio:2/3; overflow:hidden; margin:-28px -20px 0; background:#000}
   .poster > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:var(--pp,50% 50%)}
   .poster::before{content:""; position:absolute; inset:0; z-index:1; background:linear-gradient(#0a0a0bb3,#0000 24%,#0000 52%,#0a0a0bee 86%,var(--bk))}
-  .poster .pt{position:absolute; z-index:2; top:24px; left:0; right:0; text-align:center; display:flex; flex-direction:column; gap:8px; align-items:center}
+  .poster{aspect-ratio:auto; display:flex; flex-direction:column}
+  .poster > img{position:relative; inset:auto; display:block; width:100%; height:auto}
+  .poster::before{background:linear-gradient(#0000 60%,#0a0a0bcc 86%,var(--bk))}
+  .poster .pt{position:relative; z-index:2; order:-1; padding:16px 20px 18px; background:var(--bk); text-align:center; display:flex; flex-direction:column; gap:6px; align-items:center}
   .poster .pt small{font-family:var(--f-bill); font-size:10px; letter-spacing:.4em; color:var(--gold)}
   .poster .pt .tg{font-family:var(--f-title); font-weight:600; font-size:17px; letter-spacing:.1em; text-shadow:0 2px 14px #000; padding:0 20px; word-break:keep-all}
   .poster .pt .tgk{font-size:12px; color:#ffffffc0; text-shadow:0 1px 8px #000}
@@ -245,6 +249,29 @@
   .scene .subs > *{transition:opacity .3s}
   .scene .subs.swap > *{opacity:0}
   .scene .who{position:absolute; z-index:2; top:10px; left:14px; font-family:var(--f-bill); font-size:10px; letter-spacing:.2em; color:#ffffffb3}
+  .scene.wide{aspect-ratio:1216/832}
+  .scene.wide img{object-position:50% 50%}
+  .scene .loc + .who{left:auto; right:14px}
+  .subs .k1{font-family:var(--f-ko); font-size:14.5px; line-height:1.55; color:var(--wh); text-shadow:0 1px 6px #000}
+  .subs[data-w=b] .k1{color:#f2e6a6}
+  .ko-mode .poster h3{font-family:var(--f-ko); font-weight:700; font-size:64px; letter-spacing:.12em}
+  .ko-mode .poster .tg,.poster .tg:not([lang]){font-family:var(--f-ko); font-weight:700}
+  .poster h3 small{display:block; margin-top:10px; font-family:var(--f-title); font-weight:800; font-size:18px; letter-spacing:.5em; padding-left:.5em; color:var(--gold)}
+  .cp-tag{display:flex; align-items:center; gap:10px; font-family:var(--f-bill); font-weight:300; font-size:9.5px; letter-spacing:.3em; color:var(--gr)}
+  .cp-tag b{font-family:"Nanum Myeongjo",serif; font-weight:800; font-size:17px; letter-spacing:.18em; color:var(--wh)}
+  .cp-tag::before,.cp-tag::after{content:""; width:22px; height:1px; background:var(--red)}
+  .ko-mode .poster::before{background:linear-gradient(#0000 42%,#0a0a0bd9 72%,var(--bk) 90%)}
+  .ko-mode .poster .pb{gap:12px}
+  .ko-mode .poster h3{display:flex; align-items:center; gap:12px; font-family:"Nanum Myeongjo",serif; font-weight:800; font-size:70px; letter-spacing:.06em}
+  .ko-mode .poster h3 small{writing-mode:vertical-rl; margin:0; padding:7px 4px; background:var(--red); color:#fff; font-size:13px; letter-spacing:.25em; border-radius:2px; box-shadow:inset 0 0 0 1.5px #ffffff55; transform:rotate(-3deg)}
+  .ko-mode .poster .ko-t{margin-top:-4px; font-size:12px; letter-spacing:.06em; color:#ffffffa6}
+  .ko-mode .cp-credit{font-size:9.5px; color:var(--gr2)}
+  .cp-credit{font-family:var(--f-bill); font-weight:300; font-size:10.5px; letter-spacing:.14em; color:#ffffff99}
+  .ko-mode .wed-owners{margin-top:8px}
+  .ko-mode .wed-owners small{font-family:var(--f-ko); font-weight:700; font-size:12px; letter-spacing:.08em}
+  .ko-mode .wed-owners b{font-family:var(--f-ko); font-weight:700; font-size:22px}
+  .kv-title h1,.nav .logo,.menu .mtitle,.q .ja:not([lang]),.catch .ja:not([lang]),.end .ja:not([lang]){font-family:"Nanum Myeongjo",var(--f-ko)}
+  .kv-title h1{font-size:54px; letter-spacing:.06em}
   .ctrl{display:flex; align-items:center; gap:10px; padding-top:10px}
   .ctrl button{width:44px; height:44px; border:1px solid #ffffff2a; font-size:13px}
   .ctrl button:disabled{opacity:.25}
@@ -253,6 +280,8 @@
   .ctrl .n{font-family:var(--f-bill); font-size:12px; color:var(--gr); min-width:34px; text-align:right}
   .wide-still{margin:22px -20px 0; aspect-ratio:2.39/1.2; overflow:hidden}
   .wide-still img{width:100%; height:100%; object-fit:cover}
+  .wide-still{aspect-ratio:auto}
+  .wide-still img{display:block; height:auto}
 
   /* 스페셜 땡스 */
   .thanks{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px 12px}
@@ -279,6 +308,25 @@
   .tk.hb .av::after{content:"夫"; position:absolute; top:4px; right:4px; width:22px; height:22px; display:grid; place-items:center; background:var(--red); color:#fff; font-family:var(--f-title); font-weight:800; font-size:12px; transform:rotate(6deg)}
   .tk.hb b{color:var(--wh)}
   .tk.hb > span:last-child{display:inline-block; margin-top:2px; padding:2px 7px; background:var(--red); color:#fff; font-family:var(--f-ko); font-weight:700; font-size:11.5px; letter-spacing:.02em}
+  /* 남편 강조 */
+  .hbf{display:block; margin:0 0 34px; padding:14px 12px 16px; text-decoration:none; color:var(--wh); background:linear-gradient(#170b0d,#0f0a0b); border:1px solid #d42a3266; box-shadow:0 0 0 1px #0a0a0b, 0 0 0 3px #d42a3240, 0 18px 40px -20px #d42a3288}
+  .hbf-label{display:flex; align-items:center; gap:10px; margin-bottom:12px; font-family:var(--f-bill); font-weight:500; font-size:12px; letter-spacing:.3em; color:var(--red)}
+  .hbf-label span[lang]{font-family:var(--f-title); font-weight:800; letter-spacing:.2em; color:var(--wh)}
+  .hbf-label::before,.hbf-label::after{content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--red),#0000)}
+  .hbf-label::before{background:linear-gradient(270deg,var(--red),#0000)}
+  .hbf-img{position:relative; display:block; aspect-ratio:1216/832; overflow:hidden; background:#000; box-shadow:0 0 0 2px var(--red)}
+  .hbf-img img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .hbf:hover .hbf-img img,.hbf:active .hbf-img img{transform:scale(1.04)}
+  .hbf-mark{position:absolute; z-index:3; top:8px; right:8px; width:34px; height:34px; display:grid; place-items:center; background:var(--red); color:#fff; font-family:var(--f-title); font-weight:800; font-size:18px; transform:rotate(6deg); box-shadow:inset 0 0 0 1.5px #ffffff55}
+  .hbf-sub{position:absolute; z-index:2; left:0; right:0; bottom:0; padding:30px 10px 10px; display:flex; flex-direction:column; align-items:center; gap:2px; text-align:center; background:linear-gradient(#0000,#000c)}
+  .hbf-sub span[lang]{font-family:var(--f-ja); font-size:14px; text-shadow:0 1px 6px #000}
+  .hbf-sub span:not([lang]){font-size:12px; color:#f2e6a6; text-shadow:0 1px 6px #000}
+  .hbf-cap{display:flex; flex-direction:column; align-items:center; gap:8px; padding-top:18px; text-align:center}
+  .hbf-name{display:flex; align-items:baseline; gap:10px}
+  .hbf-name b{font-family:var(--f-title); font-weight:800; font-size:34px; line-height:1; letter-spacing:.06em; text-shadow:0 0 24px #d42a3299}
+  .hbf-name em{font-style:normal; font-family:var(--f-bill); font-weight:300; font-size:11px; letter-spacing:.08em; color:var(--gr)}
+  .hbf-role{display:inline-flex; align-items:center; line-height:1; padding:4px 10px 7px; background:var(--red); color:#fff; font-size:12px; font-weight:700; letter-spacing:.02em}
+
   /* 전처 강조 */
   .dopa.ex{margin-top:46px; padding:18px 14px 6px; background:linear-gradient(#1a0c0e,#120a0b); border-top:2px solid var(--red); box-shadow:inset 0 0 0 1px #d42a3233}
   .ex-frame .dopa-img{position:relative}
@@ -333,7 +381,7 @@
 
   /* 마무리 */
   .end{position:relative; padding:90px 20px calc(env(safe-area-inset-bottom) + 110px); text-align:center; overflow:hidden; display:flex; flex-direction:column; justify-content:center; align-items:center}
-  .end > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:30% 40%; opacity:.28; filter:blur(2px)}
+  .end > img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:40% 30%; opacity:.28; filter:blur(2px)}
   .end::before{content:""; position:absolute; inset:0; background:linear-gradient(var(--bk),#0a0a0b55 40%,var(--bk))}
   .end > *:not(img){position:relative}
   .end .ja{font-family:var(--f-title); font-weight:600; font-size:22px; line-height:1.6}
@@ -346,170 +394,278 @@
     *,*::before,*::after{animation:none!important; transition-duration:.01s!important}
     .rv{opacity:1; transform:none} .mask{clip-path:none}
   }
+  /* ── 강아지 두 마리 사는 집 · 크림·베이지 테마 ── */
+  :root{color-scheme:light; --bk:#f6efe4; --bk2:#efe4d3; --bk3:#e5d6c1; --ink:#3b2a20; --gr:#8a7461; --gr2:#b19d87; --red:#c4373c; --gold:#a8743a; --line:#3b2a2022}
+  :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+  body{background:#e8dccb; color:var(--ink)}
+  .frame{color:var(--ink)}
+  @media (min-width:500px){ .frame{box-shadow:0 0 0 1px #3b2a2014, 0 40px 100px -30px #3b2a2055} }
+  .nav.solid{background:#f6efe4e6; box-shadow:0 1px 0 var(--line)}
+  .nav .logo{font-family:var(--f-bill); font-weight:500; font-size:16px; letter-spacing:.12em; color:var(--ink)}
+  .menu-btn i{background:var(--ink); box-shadow:0 7px 0 var(--ink)}
+  .menu{background:#f6efe4f5}
+  .menu button.item{border-bottom-color:var(--line)}
+  .menu .mtitle{font-family:var(--f-bill); font-weight:500; letter-spacing:.06em}
+  .pager{background:linear-gradient(#f6efe400,#f6efe4f0 40%)}
+  .pg-dots i{background:#3b2a2026} .pg-dots i.on{background:var(--ink)}
+  .pager button{border-color:#3b2a2033; background:#f6efe4cc; color:var(--ink)}
+  @keyframes ping{0%{box-shadow:0 0 0 0 #3b2a2044}70%{box-shadow:0 0 0 12px #3b2a2000}100%{box-shadow:0 0 0 0 #3b2a2000}}
+  .kv{background:var(--bk); color:var(--ink)}
+  .kv::before{background:linear-gradient(180deg,#f6efe4d9 0%,#f6efe460 16%,#f6efe400 30%,#f6efe400 50%,#f6efe4b8 66%,#f6efe4f2 80%,var(--bk) 100%)}
+  .kv-shade{background:radial-gradient(60% 40% at 0% 18%,#f6efe4cc,#f6efe400 100%)}
+  .kv-title{flex-direction:column; gap:12px; top:72px}
+  .kv-title h1{writing-mode:horizontal-tb; font-family:var(--f-bill); font-weight:500; font-size:46px; line-height:.95; letter-spacing:.02em; color:var(--ink); text-shadow:0 2px 18px #f6efe4}
+  .kv-side{flex-direction:row; padding-top:0}
+  .kv-side .en{writing-mode:horizontal-tb; color:var(--gr); letter-spacing:.3em}
+  .catch .ja{color:var(--ink); text-shadow:0 1px 12px #f6efe4, 0 0 2px #f6efe4}
+  .subline .ja{color:var(--ink); text-shadow:0 1px 10px #f6efe4}
+  .credit{border-top-color:var(--line)}
+  .star{color:var(--ink)}
+  .bill{color:var(--gr)} .bill b{color:var(--ink)}
+  .off{color:var(--ink); border-color:#3b2a2033} .off::before{background:var(--ink)} .off:hover,.off:active{color:var(--bk)}
+  .wed-owners{border-bottom-color:var(--line)} .wed-owners .own-link{color:var(--ink)} .wed-owners .own-link:hover,.wed-owners .own-link:active{background:#3b2a200a}
+  .ch,.pair figcaption,.wed-hero,.wed-still,.scene,.poster,.dopa.ex{color:#f4f2ee}
+  .subs .k1{color:#f4f2ee}
+  .poster::before{background:linear-gradient(#120d0a00 55%,#120d0acc 84%,#120d0a)}
+  .ko-mode .poster::before{background:linear-gradient(#120d0a00 42%,#120d0ad9 72%,#120d0a 90%)}
+  .poster .pt{background:#120d0a}
+  .tk{color:var(--ink)} .tk:hover .av,.tk:active .av{box-shadow:0 0 0 1px var(--ink)}
+  .dopa{color:var(--ink)} .dopa-cap{border-bottom-color:var(--line)}
+  .dopa.ex .dopa-cap{border-bottom-color:#ffffff1a}
+  .ex-sep::before,.ex-sep::after{background:var(--line)}
+  .ctrl button{border-color:#3b2a2033; color:var(--ink)} .ctrl .bar{background:#3b2a201a}
+  .note{background:var(--bk2)}
+  .sheet{background:var(--bk); border-top-color:var(--line)} .sh-top,.sh-bot{border-color:var(--line)}
+  .sh-pre pre{color:var(--ink)}
+  .tab{border-color:#3b2a2033} .tab.on{background:var(--ink); color:var(--bk); border-color:var(--ink)}
+  .sh-close{border-color:#3b2a2044} .copy.done{background:var(--ink); color:var(--bk)}
+  .veil{background:#3b2a2066}
+  .end > img{opacity:.42}
+  .end::before{background:linear-gradient(var(--bk),#f6efe466 40%,var(--bk))}
+  .end .top{border-color:#3b2a2044}
+  .bubble{position:absolute; z-index:3; left:5%; top:47%; max-width:46%; padding:11px 16px 12px; background:#fffdf8; color:var(--ink); border-radius:18px; box-shadow:0 8px 22px -10px #3b2a2077, 0 0 0 1.5px #3b2a2018; font-family:var(--f-ko); font-weight:700; font-size:15px; line-height:1.45; word-break:keep-all; transform-origin:100% 100%; animation:pop .7s 1.3s cubic-bezier(.2,1.5,.4,1) both}
+  .bubble::after{content:""; position:absolute; right:-10px; bottom:10px; width:16px; height:16px; background:#fffdf8; clip-path:polygon(0 0,100% 70%,0 100%)}
+  .kv-sub{font-family:var(--f-ko); font-size:13px; letter-spacing:.02em; color:var(--gold)}
+  .wsub .lv,.wsub .ah{display:inline-block; align-self:center; font-family:var(--f-ko); font-weight:700; font-size:14.5px; line-height:1.45}
+  #lover .wed-hero .wsub{bottom:64px}
+  #lover .wsub{gap:8px}
+  .wsub .lv{color:#fff; background:#17110d; padding:3px 9px 4px; text-shadow:none}
+  .wsub .ah{color:#17110d; background:#fff; padding:1px 9px 2px; text-shadow:none}
+  .trio-names{display:grid; grid-template-columns:1fr auto 1.3fr auto 1fr; align-items:center; gap:6px; padding:4px 0 22px; text-align:center}
+  .trio-names div{display:flex; flex-direction:column; gap:3px}
+  .trio-names small{font-family:var(--f-bill); font-size:10px; letter-spacing:.25em; color:var(--red)}
+  .trio-names b{font-family:"Nanum Myeongjo",var(--f-ko); font-weight:800; font-size:20px; line-height:1.15; word-break:keep-all}
+  .trio-names i{font-style:normal; font-family:var(--f-bill); font-weight:300; font-size:20px; color:var(--red)}
+  .trio-pair{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:8px; margin:0 -20px}
+  .trio-pair figure{position:relative; aspect-ratio:3/4; overflow:hidden; background:var(--bk3)}
+  .trio-pair img{width:100%; height:100%; object-fit:cover; object-position:50% 8%; display:block}
+  .trio-pair figcaption{position:absolute; left:0; right:0; bottom:0; padding:30px 12px 10px; background:linear-gradient(#0000,#120d0acc); color:#f4f2ee}
+  .trio-pair figcaption b{font-family:"Nanum Myeongjo",var(--f-ko); font-weight:800; font-size:20px}
+  .trio-shot{position:relative; margin:14px -20px 0; background:#000}
+  .trio-shot img{display:block; width:100%; height:auto}
+  .trio-shot .loc{z-index:2}
+  .hbf-leo{background:linear-gradient(#1c1916,#121010); border:1px solid #2e2a26; box-shadow:0 0 0 1px #0e0c0b, 0 0 0 3px #7cc4b833, 0 18px 40px -20px #3b2a2088; color:#f4f2ee}
+  .hbf-leo .hbf-label{color:#7cc4b8}
+  .hbf-leo .hbf-label span:last-child{font-family:var(--f-bill); font-weight:500; letter-spacing:.3em; color:#f4f2ee}
+  .hbf-leo .hbf-label::before{background:linear-gradient(270deg,#7cc4b8,#0000)} .hbf-leo .hbf-label::after{background:linear-gradient(90deg,#7cc4b8,#0000)}
+  .hbf-leo .hbf-img{box-shadow:0 0 0 2px #7cc4b8}
+  .hbf-leo .hbf-mark{background:#121010; color:var(--red); border-radius:50%; font-family:var(--f-ko); font-size:17px; transform:none; box-shadow:0 0 0 2px #7cc4b8}
+  .hbf-leo .hbf-sub span{font-family:var(--f-ko); font-weight:700; font-size:13.5px; color:#fff; text-shadow:0 1px 6px #000}
+  .hbf-leo .hbf-name b{text-shadow:0 0 22px #7cc4b866}
+  .hbf-leo .hbf-role{background:#7cc4b8; color:#0f1a18}
+  .ch .badge{position:absolute; z-index:3; top:10px; left:10px; display:inline-flex; align-items:center; gap:5px; padding:5px 10px 6px; font-family:"Nanum Myeongjo",var(--f-ko); font-weight:800; font-size:11.5px; line-height:1; letter-spacing:.08em; color:var(--tc,#3b2a20); background:#f6efe4ee; border:1px solid var(--tc,#3b2a20); border-radius:2px; box-shadow:0 4px 12px -4px #0006; backdrop-filter:blur(4px)}
+  .ch .badge::before{content:var(--ti,"◆"); font-size:9px; line-height:1}
+  .ch .badge[data-t="대표 오너캐"]{--tc:#c4373c; --ti:"♥"}
+  .ch .badge[data-t="드림"]{--tc:#a8743a; --ti:"✦"}
+  .ch .badge[data-t="자관"]{--tc:#3b2a20; --ti:"◆"}
+  .ch .role{font-family:var(--f-ko); font-size:11px; letter-spacing:.04em; color:#f2e2c4}
+  .sh span{font-family:var(--f-ko); font-weight:700; letter-spacing:.12em}
+  .tk .av-ph{display:grid; place-items:center; width:100%; height:100%; background:var(--bk2); color:var(--gold); font-family:"Nanum Myeongjo",var(--f-ko); font-weight:800; font-size:30px}
+  .duo{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px; align-items:start; margin-top:30px}
+  .duo .dopa.ex{margin-top:0; padding:10px 8px 4px}
+  .duo .ex-label{font-size:9px; letter-spacing:.15em; gap:5px; margin-bottom:8px}
+  .duo .ex-frame{padding:5px}
+  .duo .ex-stamp{width:40px; height:40px; font-size:11px; right:-4px; bottom:-10px; border-width:2px}
+  .duo .ex-sub span{font-size:10.5px!important}
+  .duo .dopa.ex .dopa-cap{padding-top:12px; padding-bottom:8px; flex-wrap:wrap}
+  .duo .dopa.ex .dopa-cap b{font-size:16px}
+  .duo .dopa-cap span{font-size:10.5px}
+  .duo .dopa-cap::after{display:none}
+  .duo .hatsu{margin-top:0; padding:10px 8px 8px; gap:8px}
+  .duo .h-top{font-size:8.5px; letter-spacing:.15em}
+  .duo .still-old{margin:0; border-width:4px}
+  .duo .so-meta{font-size:8px; top:5px}
+  .duo .so-sub{padding:16px 6px 6px}
+  .duo .so-sub span{font-size:10.5px!important}
+  .duo .h-cap b{font-size:16px}
+  .duo .h-cap span{font-size:10.5px}
+  .intro-full{margin:6px -20px 0; background:var(--bk2)}
+  .intro-full img{display:block; width:100%; height:auto}
+  .dl-pair{position:relative; margin-top:0}
+  .dl-pair::after{content:"⇄"; position:absolute; z-index:3; left:50%; top:42%; transform:translate(-50%,-50%); width:38px; height:38px; display:grid; place-items:center; border-radius:50%; background:var(--red); color:#fff; font-size:17px; box-shadow:0 0 0 4px var(--bk)}
+  .dl-pair figure:last-child img{filter:saturate(.9) contrast(1.05)}
+  .dl-note{margin-top:22px}
+  .dl-file{position:relative; margin:14px 0 26px; padding:16px 18px 16px; background:#eadcc3; border:1px solid #3b2a2026; box-shadow:4px 4px 0 #3b2a2014; font-family:var(--f-mono); font-size:12px; line-height:1.9; color:var(--ink)}
+  .dl-file::before{content:""; position:absolute; top:-13px; left:16px; width:92px; height:13px; background:#eadcc3; border:1px solid #3b2a2026; border-bottom:0; border-radius:5px 5px 0 0}
+  .dl-file .fno{display:flex; justify-content:space-between; font-family:var(--f-bill); font-size:11px; letter-spacing:.2em; color:var(--gr); border-bottom:1px dashed #3b2a2033; padding-bottom:8px; margin-bottom:8px}
+  .dl-file dl{display:grid; grid-template-columns:64px minmax(0,1fr); gap:2px 10px}
+  .dl-file dt{color:var(--gr)}
+  .dl-file dd{font-family:var(--f-ko); font-weight:700; font-size:13.5px}
+  .dl-file .warn{margin-top:10px; padding-top:10px; border-top:1px dashed #3b2a2033; font-family:var(--f-ko); font-weight:700; font-size:13px; color:var(--red)}
+  .redact{font-style:normal; background:var(--ink); color:var(--ink); padding:0 4px; cursor:pointer; transition:background .3s, color .3s}
+  .redact:hover,.redact:active,.redact:focus{background:transparent; color:var(--red); outline:none}
+  .dl-stamp{position:absolute; right:14px; top:34px; width:64px; height:64px; display:grid; place-items:center; border:3px double var(--red); border-radius:50%; color:var(--red); font-family:var(--f-title); font-weight:800; font-size:17px; transform:rotate(-14deg); opacity:.85}
+  .dl-file.in .dl-stamp{animation:stamp .5s .5s cubic-bezier(.2,1.6,.4,1) both}
+  .dl-note p:not([lang]){color:var(--red)!important}
+  .wed-hero .loc{z-index:3}
+  @keyframes pop{from{opacity:0; transform:scale(.5) translateY(10px)}to{opacity:1; transform:none}}
 </style>
 </head>
 <body>
 <div class="frame" id="frame">
   <header class="nav" id="nav">
-    <span class="logo" lang="ja">猫又屋敷<small>THE MOVIE</small></span>
+    <span class="logo">HOW TO RAISE AHI</span>
     <button class="menu-btn" id="menuBtn" type="button" aria-label="메뉴 열기"><i></i></button>
   </header>
   <nav class="menu" id="menu" aria-label="메뉴">
     <button class="close" type="button" id="menuClose" aria-label="메뉴 닫기">✕</button>
-    <p class="mtitle" lang="ja">猫又屋敷</p>
+    <p class="mtitle">HOW TO RAISE AHI</p>
     <button class="item" type="button" data-to="intro"><b>INTRODUCTION</b><span>소개</span></button>
-    <button class="item" type="button" data-to="marriage"><b>MARRIAGE</b><span>부부</span></button>
-        <span id="menuCouples" style="display:contents"></span>
+    <button class="item" type="button" data-to="lover"><b>LOVER</b><span>연인 · 레오</span></button>
     <button class="item" type="button" data-to="characters"><b>CHARACTERS</b><span>캐릭터 · 프롬프트</span></button>
-    <button class="item" type="button" data-to="affair"><b>AFFAIR</b><span>애인 · 공</span></button>
-    <button class="item" type="button" data-to="girlfriend"><b>AFFAIR</b><span>애인 · 마요</span></button>
+        <span id="menuCouples" style="display:contents"></span>
+    <button class="item" type="button" data-to="cp-gogyeol"><b>DREAM · GOGYEOL &amp; GOCHAN</b><span>드림 · 고결 · 고찬</span></button>
     <button class="item" type="button" data-to="thanks"><b>SPECIAL THANKS</b><span>트친</span></button>
   </nav>
 
   <main class="app" id="app">
     <!-- 키 비주얼 -->
     <section class="page kv" id="top" aria-label="메인 포스터">
-      <img id="kvImg" src="hero_main.webp" alt="주인공 아히">
+      <img id="kvImg" src="hero_cover2.webp" alt="문 뒤에서 고개를 내민 아히">
       <div class="kv-shade" aria-hidden="true"></div>
-      <div class="catch"><p class="ja" lang="ja">ねえ、<br>上がってく？</p><p class="ko">있잖아, 들어올래?</p></div>
+      <div class="bubble"><p>…이제 온 거야?</p></div>
       <div class="kv-title">
-        <h1 lang="ja">猫又屋敷</h1>
-        <div class="kv-side"><span class="en">NEKOMATA YASHIKI</span><span class="hanko" lang="ja">アヒ</span></div>
+        <h1>HOW TO<br>RAISE<br>AHI</h1>
+        <div class="kv-side"><span class="en">TWO PUPPIES, ONE HOME</span></div>
       </div>
       <div class="kv-bottom">
-        <div class="subline" id="subline"><span class="ja" lang="ja"></span><span class="ko"></span></div>
+        <div class="subline" id="subline"><span class="ja"></span><span class="ko"></span></div>
         <div class="credit">
-          <p class="star">AHI</p>
-          <p class="bill">AHEE02_ PICTURES PRESENTS &nbsp;·&nbsp; A FILM BY <b>AHEE02_</b><br>CO-STARRING <b>WOLHA</b> &nbsp;<b>IRYEONG</b> &nbsp;·&nbsp; ©2026 AHEE02_</p>
+          <p class="star">OWNER'S MANUAL</p>
+          <p class="bill kv-sub">올바른 아히 사용설명서</p>
         </div>
       </div>
     </section>
 
     <!-- 인트로 -->
     <section class="page sec" id="intro" aria-label="소개">
-      <div class="sh rv"><b>INTRODUCTION</b><span lang="ja">イントロダクション</span></div>
-      <figure class="intro-pic rv"><img src="intro1.webp" alt="빗속에서 붉은 우산을 든 네코마타" loading="lazy"></figure>
-      <div class="intro-q">
-        <p class="q rv"><span class="ja" lang="ja">路地のいちばん奥、古い屋敷に猫又が住んでる。</span><span class="ko">골목 가장 안쪽, 낡은 저택에 네코마타가 살아.</span></p>
-        <p class="q r rv"><span class="ja" lang="ja">靴はそこ。脱いだら……まあ、好きにして。</span><span class="ko">신발은 거기. 벗었으면… 뭐, 맘대로 해.</span></p>
-        <figure class="intro-pic rv"><img src="intro2.webp" alt="꽃밭에 누운 네코마타" loading="lazy"></figure>
-        <p class="q rv"><span class="ja" lang="ja">話しかけられるの、嫌いじゃない。……むしろ、好きかも。</span><span class="ko">말 걸어주는 거 싫지 않아. …오히려 좋아할지도.</span></p>
-      </div>
-      <div class="official rv">
+      <div class="sh rv"><b>INTRODUCTION</b><span>소개</span></div>
+      <div id="introLinksSlot"></div>
+      <div class="official rv" id="introLinksTmp">
         <a class="off" href="https://x.com/ahee02_" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 2H22l-6.8 7.8L23.2 22h-6.3l-4.9-6.4L6.4 22H3.3l7.3-8.3L2.9 2h6.4l4.4 5.9zm-1.1 18.1h1.7L8.3 3.8H6.5z"/></svg><span>OFFICIAL X<small>@AHEE02_</small></span></a>
         <a class="off" href="https://discord.com/users/1568299263941673083" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.3 4.4A19.6 19.6 0 0 0 15.4 3l-.6 1.3a18.2 18.2 0 0 0-5.6 0L8.6 3a19.5 19.5 0 0 0-4.9 1.5C.6 9.1-.3 13.6.1 18a19.7 19.7 0 0 0 6 3l1.3-2.1a12.8 12.8 0 0 1-2-1l.5-.4a14 14 0 0 0 12.1 0l.5.4a12.8 12.8 0 0 1-2 1L17.9 21a19.6 19.6 0 0 0 6-3c.5-5.1-.8-9.6-3.6-13.6zM8.5 15.3c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4zm7 0c-1.2 0-2.2-1.1-2.2-2.4s1-2.4 2.2-2.4 2.2 1.1 2.2 2.4-1 2.4-2.2 2.4z"/></svg><span>DISCORD<small>바로가기</small></span></a>
+        <a class="off" href="https://litychat.com/share/user/a54fa77c-00da-4042-bbc2-9296b1631da7" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"/></svg><span>리핀<small>바로가기</small></span></a>
+        <a class="off" href="https://tikita.ai/ko/creator/TCB1M3" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v3h-7.5v13h-3V7H3z"/></svg><span>티키타<small>바로가기</small></span></a>
       </div>
+      <figure class="intro-full rv"><img src="intro_cafe.webp" alt="카페에서 딸기 케이크를 먹는 아히와 아훈" loading="lazy"></figure>
+    </section>
+
+    <!-- 연인 -->
+    <section class="page sec" id="lover" aria-label="연인, 레오와 아히">
+      <div class="sh rv"><b>LOVER</b><span>연하 연인 · 레오</span><p>내가 남자가 많다고?!<br>......그래도 네가 1순위야.</p></div>
+      <figure class="wed-hero rv"><img src="lover1.webp" alt="레오의 팔을 끌어안은 아히" loading="lazy">
+        <figcaption class="wsub"><span class="ja lv">너 밖에서 꼬리 좀 흔들고 다니지 마.</span><span class="ja ah">누나한테 너가 뭐야, 너가!</span></figcaption></figure>
+      <div class="wed-owners rv">
+        <div><small>PUPPY</small><b>아히</b><span>OWNER 아히</span></div>
+        <i aria-hidden="true">×</i>
+        <a class="own-link" href="https://kyoon040300-lab.github.io/ouoeeee/" target="_blank" rel="noopener"><small>BLACK FOX</small><b>레오</b><span>OWNER 허거덩 ↗</span></a>
+      </div>
+      <figure class="wed-still rv"><img src="lover2.webp" alt="아히를 안아 든 레오" loading="lazy">
+        <figcaption class="wsub"><span class="ja ah">내려줘! 나 약속 있단 말이야!</span><span class="ja lv">남자야?</span></figcaption></figure>
+      <figure class="wed-still rv"><img src="lover3.webp" alt="아히를 뒤에서 끌어안은 레오" loading="lazy">
+        <figcaption class="wsub"><span class="ja ah">……내가 제일 좋아하는 건 너라니까?</span><span class="ja lv">그럼 두 번째는 누군데.</span></figcaption></figure>
     </section>
 
     <!-- 스틸 -->
-    <section class="page sec" id="marriage" aria-label="부부, 네코마타와 도깨비">
-      <div class="sh rv"><b>MARRIAGE</b><span lang="ja">夫婦 · 猫又と鬼</span><p>네코마타와 도깨비, 이 집의 부부.</p></div>
-      <figure class="wed-hero rv"><img src="wed2.webp" alt="나란히 누운 네코마타와 도깨비" loading="lazy">
-        <figcaption class="wsub"><span class="ja" lang="ja">……旦那？ うん、鬼。角、触ると怒るよ。</span><span class="ko">…남편? 응, 도깨비. 뿔 만지면 화낸다?</span></figcaption></figure>
-      <div class="wed-owners rv">
-        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 아히 · OWNER</span></div>
-        <i aria-hidden="true">×</i>
-        <div><small lang="ja">鬼</small><b>허거덩</b><span>도깨비 토우마 · OWNER</span></div>
-      </div>
-      <figure class="wed-still rv"><img src="wed1.webp" alt="달 아래에서 도깨비를 끌어안은 네코마타" loading="lazy">
-        <figcaption class="wsub"><span class="ja" lang="ja">逃げないでよ。……あたし、しつこいから。</span><span class="ko">도망치지 마. …나, 끈질기거든.</span></figcaption></figure>
-      <figure class="wed-still rv"><img src="wed3.webp" alt="꼬리로 도깨비의 손목을 감은 네코마타" loading="lazy">
-        <figcaption class="wsub"><span class="ja" lang="ja">赤い糸？ ううん、尻尾で結んどいた。</span><span class="ko">빨간 실? 아니, 꼬리로 묶어놨어.</span></figcaption></figure>
-    </section>
 
     <!-- 캐릭터 -->
+
+    <section class="page sec" id="characters" aria-label="캐릭터">
+      <div class="sh rv"><b>CHARACTERS</b><span>캐릭터</span><p>카드를 누르면 프롬프트가 열려.</p></div>
+      <div class="chars rv" id="chars"></div>
+    </section>
 
     <!-- 커플 -->
     <div id="coupleList" style="display:contents"></div>
 
-    <section class="page sec" id="characters" aria-label="캐릭터">
-      <div class="sh rv"><b>CHARACTERS</b><span lang="ja">キャラクター</span><p>카드를 누르면 프롬프트가 열려.</p></div>
-      <div class="chars rv" id="chars"></div>
+    <!-- 드림 · 고결 & 고찬 -->
+    <section class="page sec" id="cp-gogyeol" aria-label="드림, 고결과 고찬과 츠바키 레이">
+      <div class="sh rv"><b>DREAM</b><span>고결 · 레이 · 고찬</span><p>ITCHU 님 플롯 「괴수토벌부대 -사령부」</p></div>
+      <div class="trio-names rv">
+        <div><small>DREAM</small><b>고결</b></div>
+        <i aria-hidden="true">×</i>
+        <div><small>DREAM</small><b>츠바키 레이</b></div>
+        <i aria-hidden="true">×</i>
+        <div><small>DREAM</small><b>고찬</b></div>
+      </div>
+      <div class="trio-pair rv">
+        <figure><img src="gg_solo.webp" alt="고결" loading="lazy"><figcaption><b>고결</b></figcaption></figure>
+        <figure><img src="gc_solo.webp" alt="고찬" loading="lazy"><figcaption><b>고찬</b></figcaption></figure>
+      </div>
+      <figure class="trio-shot rv"><img src="gg_rei.webp" alt="소파에서 끌어안은 고결과 레이" loading="lazy"><span class="loc">고결 × 레이</span></figure>
+      <figure class="trio-shot rv"><img src="gc_rei.webp" alt="계단참에서 마주 선 고찬과 레이" loading="lazy"><span class="loc">고찬 × 레이</span></figure>
     </section>
 
-    <section class="page sec" id="affair" aria-label="불륜 애인, 공">
-      <div class="sh rv"><b>AFFAIR</b><span lang="ja">愛人 · 공</span></div>
-      <figure class="wed-hero rv" style="aspect-ratio:832/1216"><img src="aff1.webp" alt="비상구 복도에서 남자와 마주 선 네코마타" loading="lazy">
-        <span class="loc">SEOUL · <span lang="ja">非常階段</span> 비상구</span>
-        <figcaption class="wsub"><span class="ja" lang="ja">……電話？ 旦那から。出なくていいよ。</span><span class="ko">…전화? 남편한테서. 안 받아도 돼.</span></figcaption></figure>
-      <div class="wed-owners rv">
-        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 아히 · OWNER</span></div>
-        <i aria-hidden="true">×</i>
-        <a class="own-link" href="https://4hy2oi.luv3r.me" target="_blank" rel="noopener"><small lang="ja">愛人</small><b>공</b><span>4hy2oi.luv3r.me ↗</span></a>
-      </div>
-      <figure class="wed-still rv"><img src="aff2.webp" alt="비 오는 밤 차 안의 두 사람" loading="lazy">
-        <span class="loc">SEOUL · <span lang="ja">車内</span> 차 안</span>
-        <figcaption class="wsub"><span class="ja" lang="ja">襟の口紅？ ……わざとだよ。</span><span class="ko">옷깃에 립스틱? …일부러 그런 거야.</span></figcaption></figure>
-      <figure class="wed-still rv"><img src="aff3.webp" alt="서울 야경이 보이는 호텔 창가의 두 사람" loading="lazy">
-        <span class="loc">SEOUL · HOTEL</span>
-        <figcaption class="wsub"><span class="ja" lang="ja">ソウルの夜は、あたしだけのもの。……内緒ね。</span><span class="ko">서울의 밤은 나만의 거야. …비밀이다?</span></figcaption></figure>
-    </section>
-
-    <section class="page sec" id="girlfriend" aria-label="불륜 애인, 마요">
-      <div class="sh rv"><b>AFFAIR</b><span lang="ja">愛人 · 마요</span></div>
-      <figure class="wed-hero rv" style="aspect-ratio:832/1216"><img src="gf1.webp" alt="쉿 하는 마요의 뺨에 입 맞추는 네코마타" loading="lazy">
-        <span class="loc">SEOUL · <span lang="ja">密会</span> 밀회</span>
-        <figcaption class="wsub"><span class="ja" lang="ja">しーっ。……旦那には、内緒。</span><span class="ko">쉿. …남편한텐 비밀.</span></figcaption></figure>
-      <div class="wed-owners rv">
-        <div><small lang="ja">猫又</small><b>아히</b><span>네코마타 아히 · OWNER</span></div>
-        <i aria-hidden="true">×</i>
-        <a class="own-link" href="https://m6yo.luv3r.me/" target="_blank" rel="noopener"><small lang="ja">愛人</small><b>마요</b><span>m6yo.luv3r.me ↗</span></a>
-      </div>
-      <figure class="wed-still rv"><img src="gf2.webp" alt="골목 뒤로 도깨비 그림자가 지나가고, 입을 가린 네코마타와 마요" loading="lazy">
-        <span class="loc">SEOUL · <span lang="ja">路地</span> 골목 · 들킬 뻔</span>
-        <figcaption class="wsub"><span class="ja" lang="ja">……今の、旦那？ 息、止めて。</span><span class="ko">…방금 거, 남편이야? 숨 참아.</span></figcaption></figure>
-      <figure class="wed-still rv"><img src="gf3.webp" alt="남자로 변신한 네코마타와 함께 누운 마요" loading="lazy">
-        <span class="loc"><span lang="ja">変化</span> 변신 · 남자의 모습</span>
-        <figcaption class="wsub"><span class="ja" lang="ja">男の姿なら、バレないでしょ。……たぶんね。</span><span class="ko">남자 모습이면 안 들키겠지. …아마도.</span></figcaption></figure>
-    </section>
 
     <!-- 스페셜 땡스 -->
     <section class="page sec" id="thanks" aria-label="스페셜 땡스, 트친">
-      <div class="sh rv"><b>SPECIAL THANKS</b><span lang="ja">縁側の常連たち</span><p>툇마루에 자주 오는 단골들. 누르면 찾아갈 수 있어.</p></div>
+      <div class="sh rv"><b>SPECIAL THANKS</b><span>우리 집 단골 손님들</span><p>아히랑 아훈이가 꼬리 흔들며 반기는 손님들.<br>누르면 놀러 갈 수 있어.</p></div>
+      <a class="hbf hbf-leo rv" href="https://kyoon040300-lab.github.io/ouoeeee/" target="_blank" rel="noopener">
+        <span class="hbf-label"><span>LOVER</span><span>BLACK FOX</span></span>
+        <span class="hbf-img"><img src="leo_wide.webp" alt="소파에서 손으로 하트를 만드는 흑여우 레오" loading="lazy">
+          <span class="hbf-mark">♥</span>
+          <span class="hbf-sub"><span>…누나, 이거 누나 거야.</span></span>
+        </span>
+        <span class="hbf-cap">
+          <span class="hbf-name"><b>허거덩</b><em>홈페이지 ↗</em></span>
+          <span class="hbf-role">연인 · 흑여우 레오의 오너</span>
+        </span>
+      </a>
       <nav class="thanks" id="thanksList" aria-label="트친 링크"></nav>
+      <div class="duo">
       <a class="dopa ex rv" href="https://ttyobi030.luv3r.me/" target="_blank" rel="noopener">
-        <span class="ex-label"><span>EX-WIFE</span><span lang="ja">元妻</span></span>
+        <span class="ex-label"><span>EX-WIFE</span><span lang="ko">전처</span></span>
         <span class="ex-frame">
           <span class="dopa-img" style="aspect-ratio:1216/832"><img src="tyobi_wide2.webp" alt="" loading="lazy">
-            <span class="ex-sub"><span lang="ja">……今さら何の用？</span><span>…이제 와서 무슨 볼일인데?</span></span>
+            <span class="ex-sub"><span lang="ko">…이제 와서 무슨 볼일인데?</span></span>
           </span>
-          <span class="ex-stamp" lang="ja">離縁</span>
+          <span class="ex-stamp">이혼</span>
           <i class="ex-c tl"></i><i class="ex-c tr"></i><i class="ex-c bl"></i><i class="ex-c br"></i>
         </span>
         <span class="dopa-cap"><b>툐비</b><span>이혼한 전처</span></span>
       </a>
-      <div class="ex-sep" aria-hidden="true"><span>◆</span></div>
-      <a class="dopa rv" href="https://jmj.luv3r.me/" target="_blank" rel="noopener">
-        <span class="dopa-img"><img src="dopamine.webp" alt="" loading="lazy"></span>
-        <span class="dopa-cap"><b>도파민중독</b><span>불륜녀</span></span>
-      </a>
-      <a class="dopa rv" href="https://ppiyak_boss.luv3r.me/" target="_blank" rel="noopener" style="margin-top:22px">
-        <span class="dopa-img"><img src="ppiyak.webp" alt="" loading="lazy"></span>
-        <span class="dopa-cap"><b>삐약</b><span>나의 대장님</span></span>
-      </a>
-      <div class="ex-sep" aria-hidden="true"><span>◆</span></div>
       <a class="hatsu rv" href="https://hangya818.luv3r.me/" target="_blank" rel="noopener">
-        <span class="h-top"><span>FIRST LOVE</span><span lang="ja">初恋 · すれ違い</span></span>
+        <span class="h-top"><span>FIRST LOVE</span><span lang="ko">첫사랑 · 엇갈림</span></span>
         <span class="still-old">
           <span class="so-img"><img src="hangya_still.webp" alt="" loading="lazy"></span>
           <span class="so-meta" aria-hidden="true"><span>'09 SUMMER</span><span>DAY 1</span></span>
-          <span class="so-sub"><span lang="ja">……あの時、ちゃんと言えばよかった。</span><span>…그때 제대로 말할 걸 그랬어.</span></span>
+          <span class="so-sub"><span lang="ko">…그때 제대로 말할 걸 그랬어.</span></span>
         </span>
         <span class="h-cap"><b>항야</b><span>엇갈린 첫사랑 ↗</span></span>
       </a>
+      </div>
     </section>
 
     <section class="page end" id="end" aria-label="마무리">
-      <img src="hero_main.webp" alt="">
-      <p class="ja rv" lang="ja">……もう帰るの？ ふーん。<br>また来なよ。門、開けとくから。</p>
-      <p class="ko rv">…벌써 가? 흐응. 또 와. 대문 열어둘게.</p>
-      <p class="bill">AHEE02_ PICTURES presents &nbsp; "NEKOMATA YASHIKI"<br>starring <b>AHI</b> &nbsp; written &amp; produced by <b>AHEE02_</b></p>
+      <img src="outro2.webp" alt="">
+      <p class="ja rv">다녀와.<br>…일찍 와야 돼.</p>
+      <p class="bill">아히랑 아훈이는 현관에서 기다릴게</p>
       <button class="top" type="button" data-to="top">BACK TO TOP</button>
-      <p class="copyr">©2026 AHEE02_ · NEKOMATA YASHIKI</p>
+      <p class="copyr">©2026 AHEE02_ · HOW TO RAISE AHI</p>
     </section>
   </main>
 
-  <div class="pager" id="pager"><div class="pg-label"><b id="pgName"><span>01</span>KEY VISUAL</b><div class="pg-dots" id="pgDots"></div></div><button type="button" id="pgPrev" aria-label="이전 페이지">←</button><button type="button" id="pgNext" aria-label="다음 페이지">→</button></div>
+  <div class="pager" id="pager"><div class="pg-label"><b id="pgName"><span>01</span>HOME</b><div class="pg-dots" id="pgDots"></div></div><button type="button" id="pgPrev" aria-label="이전 페이지">←</button><button type="button" id="pgNext" aria-label="다음 페이지">→</button></div>
 
   <div class="veil" id="veil"></div>
   <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName">
@@ -602,6 +758,130 @@ female, child, beard, gold earrings</pre>
 1.7::thick clumped lower eyelashes::, 1.4::dark lower lash line::, 1.3::aegyo sal::,
 small nose, soft jawline, small chin, 0.4::chubby cheeks::, 0.5::light pink blush::,
 1.2::glossy light pink lips::, small closed mouth, 1.1::calm neutral expression::</pre>
+<pre data-id="pr-munjeha">1boy, solo, beautiful and handsome man, subtle boyish charm, youthful masculine facial features, refined masculine beauty, melancholic beauty,
+
+1.6::deep navy blue hair, rich dark blue hair::, short slightly messy hair, soft layered haircut, naturally tousled hair, uneven bangs partially covering eyebrows, silky hair,
+
+1.6::muted gray eyes, ash-gray irises::, 1.7::narrow elongated eyes, horizontally elongated almond-shaped eyes, narrow eye opening, heavy upper eyelids::, 1.6::jet-black eyelashes, defined black upper lash line, black eye contours::, half-lidded eyes, lifeless gaze, tired eyes, subtle dark circles under eyes, slightly downturned outer eye corners,
+
+slender face, delicate masculine jawline, straight nose, slender masculine build, melancholic charm, decadent beauty</pre>
+<pre data-id="pr-ruoya">1girl, solo, exceptionally beautiful woman, petite, curvy hourglass figure,
+
+1.6::long straight deep burgundy hair::, silky thick hair, hime cut, blunt straight sidelocks, sharp jaw-length side locks, 1.8::long straight bangs, full blunt bangs, thick front fringe falling naturally over forehead::, 1.6::eyebrow-length bangs, evenly cut straight fringe::,
+
+1.6::deep jet black eyes::, natural-sized half-lidded almond eyes, languid gaze, long black eyelashes, softly arched eyebrows,
+
+mature oval face, refined facial features, elegant nose bridge, defined jawline, delicate cheekbones, fair skin, soft full pink lips, 1.6::small beauty mark beneath left eye, small beauty mark below right corner of mouth::,
+
+sophisticated mature beauty, effortlessly elegant appearance</pre>
+<pre data-id="ry-outfit">1.6::luxurious black designer qipao-inspired outfit, modern oriental haute couture::, asymmetrical neckline, sculpted high collar, diagonal front closure, intricate antique gold hardware, black-on-black ornamental embroidery, fitted structured bodice, elegant draped fabric, dramatic side panels, asymmetrical long skirt, high side slit, slit sleeves, subtle black sheer lace accents, elaborate gold accessories, decadent oriental mafia aesthetic, extravagant unconventional styling</pre>
+<pre data-id="pr-seoyucheong">1boy, solo, adult male,
+
+1.8::exceptionally beautiful androgynous man, pretty boy, feminine facial beauty::, 1.5::delicate elegant beauty, captivating beautiful face::, subtly boyish appearance, feminine hairstyle,
+
+1.6::slender male body, masculine skeletal structure::, 1.5::broad shoulders, narrow waist, V-shaped torso::, narrow hips, defined shoulder line, long horizontal collarbones, flat male chest, lean arms, slender limbs, slim athletic build, subtle muscle definition,
+
+1.5::small delicate face, exquisite facial features, harmonious facial proportions::, smooth facial contours, softly defined jawline, delicate chin, small refined nose, 1.4::soft slightly plump pink lips::, naturally glossy lips, fair skin, smooth porcelain skin,
+
+1.4::rounded almond-shaped eyes, gently curved eye shape::, medium-sized eyes, natural eyelid shape, delicate double eyelids, 1.6::pale pastel pink eyes::, subtle eye highlights,
+
+1.8::jet-black eyelashes, long delicate black eyelashes, sharply defined black upper lash line, dark black eye contours::, naturally defined black lower lashes,
+
+1.8::light yellow-green eyebrows, eyebrows matching hair root color::, delicate naturally arched eyebrows,
+
+1.7::light yellow-green hair, fresh grape-green hair::, 1.6::gradient hair, dark green hair tips::, gradual transition from pale yellow-green to deep leaf green,
+
+1.8::low double side buns, symmetrical hair buns beside ears::, 1.7::long straight twin tails flowing down from beneath the hair buns::, waist-length hair, silky straight hair, loose outward-pointing hair strands around buns, parted bangs, long face-framing sidelocks, glossy hair</pre>
+<pre data-id="pr-ahi-dog">girl, solo, beautiful young woman, short stature, petite figure, slender build, natural body proportions, delicate facial features, 1.5::small mouth, delicate small lips, naturally thin lips, soft pink lips::, warm pink ivory skin, 1.7::clear warm pink blush, rosy pink cheeks, spring warm makeup::,
+
+2.0::round eyes, horizontally short eyes, compact rounded eye shape, moderately sized eyes::, 1.8::slightly upturned outer eye corners, subtle tsurime, gently lifted outer canthus::, jet-black eyes, luxurious long black eyelashes, 1.5::plump aegyo-sal::, long moderately thick eyebrows,
+
+1.7::shoulder-length bob, naturally wavy hair, soft loose S-shaped waves, gentle natural volume, softly inward-curving hair ends::, 1.8::smooth rounded side-swept bangs, curved fringe hugging forehead, two black bobby pins securing bangs::,
+
+1.9::kotori beige hair, light muted khaki beige hair::, 1.7::gradient hair, kotori beige gradually blending into soft mocha brown and chocolate brown hair ends, seamless color transition::,
+
+1.6::Maltese-style floppy dog ears, soft silky beige ear fur, slightly fluffy ear edges, softly blended chocolate brown ear tips::, curled beige dog tail with gradient brown tip,</pre>
+<pre data-id="ng-ahi-dog">2.0::tareme, droopy eyes, downturned eyes, sad eyes, puppy eyes::, narrow eyes, sharp almond-shaped eyes, horizontally elongated eyes, oversized eyes, exaggerated tsurime,</pre>
+<pre data-id="pr-ahun">1boy, solo, male focus, beautiful young man, youthful masculine beauty, pretty boy, short stature, slender build, natural body proportions,
+
+delicate facial features, softly defined masculine jawline, small mouth, naturally thin lips, warm pink ivory skin, subtle warm pink blush,
+
+1.3::moderately sized round eyes, horizontally short eyes::, slightly upturned outer eye corners, jet-black eyes, natural eyelashes, plump aegyo-sal, long moderately thick eyebrows,
+
+1.8::masculine short layered haircut, neat tapered sides, short nape, soft natural waves::, 2.0::loosely parted wispy bangs, narrow off-center part, fine separated strands falling on both sides of forehead, slightly exposed forehead, eyebrow-length bangs::, smooth silky hair,
+
+1.9::kotori beige hair, light muted khaki beige hair::, 2.2::distinct dark chocolate brown hair tips, dark brown ends on bangs and side hair, two-tone gradient hair::, gradual transition through mocha brown, seamless color blending,
+
+1.6::Maltese-style floppy dog ears, soft silky beige ear fur, slightly fluffy ear edges::, 1.9::dark chocolate brown ear tips::, curled beige dog tail with dark chocolate brown tip</pre>
+<pre data-id="ng-ahun">child, shota, overly mature face, muscular body, heavy makeup, long eyelashes,
+
+1.5::oversized eyes, narrow eyes, half-lidded eyes, elongated eyes, tareme, droopy eyes::, exaggerated tsurime, colored eyes,
+
+feminine haircut, short bob, blunt bangs, messy hair, frizzy hair, tight curls, hairpins,
+
+solid-colored hair, dark roots, pale hair tips, harsh color boundaries,
+
+cat ears, fox ears, upright ears, extra ears, multiple tails, furry</pre>
+<pre data-id="pr-guseju">girl, adult woman, exceptionally beautiful, ethereal beauty, mature feminine face,
+
+1.6::waist-length silver-white straight hair, center part, exposed forehead, no bangs::,
+
+1.6::almond-shaped eyes, medium-sized eyes, moderate vertical eye opening::, 1.4::narrow eyes::, 1.7::downturned outer eye corners, outer eye corners lower than inner eye corners::,
+
+1.4::defined upper lash line, dense white eyelashes, natural eye contours::,
+
+1.7::plain emerald green irises::, 2.0::small lemon-yellow four-pointed star-shaped pupils, single star pupil centered in each iris::,
+
+1.3::subtle aegyo sal, rosy pink cheeks::, silver eyebrows, porcelain skin, soft pink lips,
+
+1.6::silver-white lop rabbit ears, two long drooping rabbit ears, pale pink inner ears::,
+
+1.5::petite, 158cm tall, slender figure, narrow shoulders, slender arms, delicate collarbones, slim waist::, 1.6::medium-large breasts::,
+
+2.0::emerald green fine-line butterfly tattoo, intricate unfilled butterfly wing outlines, flat green ink on skin::,
+
+1.8::organic asymmetrical tattoo composition, butterflies of varying sizes and orientations, irregular spacing, partially overlapping butterfly wings, delicate flowing lines, natural negative space::,
+
+1.8::flowing tattoo composition from right side of neck across right shoulder down to right wrist::, bare left arm</pre>
+<pre data-id="pr-touma">boy, adult male, handsome dokkaebi, supernatural humanoid, tall male, broad shoulders, masculine figure, balanced body proportions,
+
+2.0::dark gray skin, charcoal gray skin::, 1.6::deep ash gray skin, dark ashen complexion::, 1.4::charcoal black skin undertones::, cool gray skin tone, desaturated dark skin, non-human skin color, uniform dark gray skin,
+
+1.5::pure white hair roots::, 1.4::white hair gradually transitioning into deep black toward the hair tips::, 1.3::smooth white-to-black gradient hair::, 1.5::vivid crimson red inner hair::, 1.4::red inner hair concentrated only on the lower inner layers underneath the outer hair::, wolf cut hairstyle, layered shaggy hair, tousled hair, sharp hair strands,
+
+1.5::vivid crimson red eyes::, 1.5::narrow vertical slit pupils::, thin elongated cat-like pupils, feline eyes,
+
+1.5::single short dokkaebi horn on the right forehead::, moderately short crescent-shaped horn, compact elegant curve, slightly swept backward, smooth organic shape, tapered pointed tip, 1.5::crimson red horn gradually fading into deep black::,
+
+sharp facial features, defined jawline, handsome face, mysterious and intimidating aura, otherworldly beauty</pre>
+<pre data-id="pr-wolha">1boy, solo, 1.5::adult::, late 20s
+1.3::very broad shoulders::, 1.3::extremely broad chest::, muscular, collarbone, 1.2::slender neck::, thin neck,
+1.5::white hair::, 1.3::pure white hair::, snow-white hair, short hair, 1.3::straight hair::, 1.1::airy hair::, natural volume, soft layered hair, slightly messy hair, separated strands, hair between eyes,
+pale skin, fair skin, natural skin tone,
+1.1::small face::, 0.8::v-shaped face::, 1.2::sharp jawline::, defined jaw, 1.3::sharp facial features::, 1.1::defined facial structure::, high nose bridge, sharp nose, 1.1::defined cheekbones::, slightly deep-set eyes, three-dimensional face,
+1.4::black eyes::, 1.3::jet black irises::, 1.2::sharp eyes::, 1.2::narrow eyes::, 1.2::slanted eyes::, long outer eye corners,
+1.1::slightly full lips::, soft lips, natural lip color,
+1.3::curved ram horns::, 1.2::black horns::, large horns, horns curling outward from sides of head, spiral horns, ridged horns, matte horns,</pre>
+<pre data-id="pr-chairi">1boy, adult male, late 20s, 1.2::mature adult face::, 1.4::masculine face::, exceptionally handsome, refined adult features, smooth skin,
+
+tall, 1.4::lean muscular build::, 1.5::broad shoulders::, 1.7::narrow waist::, 1.5::v-shaped torso::, toned muscular arms, athletic build, defined muscles,
+
+1.4::black ink tattoos::, dragon tattoo, floral tattoo, sleeve tattoos on both arms, neck tattoo,
+
+black hair, glossy hair, short hair, natural full side hair, neatly trimmed nape, 1.6::voluminous top hair::, 1.4::lifted roots::, 0.9::slightly curly hair::, 1.4::6:4 hair part::, parted bangs,
+
+medium-thickness eyebrows, straight eyebrows, low-set eyebrows, 1.4::thick double eyelids::, 1.3::deep-set eyes::, 1.9::elongated eyes::, 1.6::extended eye tails::, sharp outer eye corners, black eyes,
+
+high nose bridge, sharp jawline, defined cheekbones, thin lips, wide mouth, clean-shaven</pre>
+<pre data-id="pr-rei">1girl, 21 years old, beautiful adult woman, youthful face, cute face, petite, 158cm tall, slender arms, narrow waist, curvy figure,
+
+1.8::very pale sky blue hair::, pastel blue hair, 1.7::dark chocolate brown inner hair::, multicolored hair, 1.5::very long straight hair::, 1.5::low hair volume::, fine hair, sleek hair, 1.8::two side up::, thin side ponytails, 2.0::center-parted hair, visible middle part::, 2.2::no bangs, completely exposed forehead::, hair pulled back, front hair swept into side ponytails,
+
+1.5::vivid pink eyes::, large almond eyes, slightly upturned eyes, long thick eyelashes, pale blue eyebrows, small nose, glossy lips, porcelain white skin,
+
+2.2::glowing halo, luminous halo, radiant golden halo::, 1.8::thin ring made of pure golden light::, floating halo above head, 1.6::light emission, golden glow, bloom effect::, soft golden light illuminating hair, ethereal light,
+
+1.5::thin black demon tail, spade-shaped tail tip::</pre>
 <pre data-id="ng-chaei">1.3::sheep horns, ram horns, curled horns, spiral horns::, 1.2::asymmetrical horns::, single horn, broken horns, short horns, dark horns, 1.2::horns pointing forward::, dragon horns, antlers, horn ornament, 1.3::animal ears::, tilted halo, multiple halos,
 loli, child, baby face, old, masculine face, muscular, flat chest, large breasts, 1.2::wide face, round face::, v-shaped face, puffy cheeks,
 tanned skin, cool skin tone, heavy blush,
@@ -618,10 +898,13 @@ red lips, teeth, open mouth, smile</pre>
   const app=$('#app'), reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   const P={}; $$('#prompts pre').forEach(p=>P[p.dataset.id]=p.textContent);
 
+  /* ── 소개 링크를 제목 바로 밑으로 ── */
+  { const l=$('#introLinksTmp'), s=$('#introLinksSlot'); if(l&&s){ s.replaceWith(l); l.style.margin='0 0 28px'; } }
+
   /* ── 키 비주얼 자막 ── */
-  const kvLines=[['……ん。客？','……응. 손님?'],['勝手に上がっていいよ。どうせ暇だし。','알아서 올라와. 어차피 심심했거든.'],['あんたと仲良くなりたい。','너랑 친해지고 싶어.'],['……あたし、あんたのこと好きだよ。','……나, 너 좋아해.']];
+  const kvLines=[['','…왔어? 늦었잖아.'],['','아훈이가 현관에서 계속 기다렸어. …나도 조금.'],['','가방 이리 줘. 손 씻고 와.'],['','오늘 산책 가는 날이지? …그치?']];
   const sl=$('#subline'); let ki=0;
-  const setSl=i=>{ sl.children[0].textContent=kvLines[i][0]; sl.children[1].textContent=kvLines[i][1]; };
+  const setSl=i=>{ sl.children[0].textContent=kvLines[i][1]; sl.children[1].textContent=''; };
   setSl(0);
   if(!reduce) setInterval(()=>{ sl.classList.add('swap'); setTimeout(()=>{ ki=(ki+1)%kvLines.length; setSl(ki); sl.classList.remove('swap'); },450); },4000);
 
@@ -629,10 +912,20 @@ red lips, teeth, open mouth, smile</pre>
 
   /* ── 캐릭터 ── */
   const chars=[
-    {n:'아히', r:'OWNER CHARACTER', img:'ahi_card.webp', p:'nk-base', tabs:[['기본','nk-base'],['의상','nk-outfit'],['특수연출','nk-special']]},
-    {n:'이령', r:'PERSONA', img:'iryeong.webp', p:'pr-iryeong', tabs:[['기본','pr-iryeong'],['의상','iy-outfit']]}
+    {n:'아히', r:'대표 오너캐', img:'ahi_dog_card.webp', p:'pr-ahi-dog', tabs:[['기본','pr-ahi-dog'],['네거티브','ng-ahi-dog']]},
+    {n:'아훈', r:'대표 오너캐', img:'ahun_card3.webp', p:'pr-ahun', tabs:[['기본','pr-ahun'],['네거티브','ng-ahun']]},
+    {n:'구세주', r:'CHARACTER', img:'guseju_card.webp', p:'pr-guseju'},
+    {n:'서유청', r:'CHARACTER · 청포도', img:'seoyucheong_card2.webp', p:'pr-seoyucheong'},
+    {n:'차이리', r:'드림 · 백호팀 소위', img:'chairi_card.webp', p:'pr-chairi'},
+    {n:'츠바키 레이', r:'드림 · 전투지원팀 하사', img:'rei_card.webp', p:'pr-rei'},
+    {n:'문제하', r:'자관 · 자낮찐따집착남', img:'munjeha_card.webp', p:'pr-munjeha'},
+    {n:'루오야', r:'자관 · 중국 마피아 보스', img:'ruoya_card.webp', p:'pr-ruoya', tabs:[['기본','pr-ruoya'],['의상','ry-outfit']]},
+    {n:'월하', r:'드림 · 양의 신', img:'wolha.webp', p:'pr-wolha'},
+    {n:'이령', r:'드림 · 양의 신부', img:'iryeong.webp', p:'pr-iryeong', tabs:[['기본','pr-iryeong'],['의상','iy-outfit']]},
+    {n:'토우마', r:'자관 · 도깨비', img:'touma_card.webp', p:'pr-touma'},
+    {n:'에이', r:'자관 · 네코마타', img:'ahi_card2.webp', p:'nk-base', tabs:[['기본','nk-base'],['의상','nk-outfit'],['특수연출','nk-special']]}
   ];
-  $('#chars').innerHTML=chars.map((c,i)=>`<button class="ch" type="button" data-i="${i}" aria-label="${c.n} 프롬프트 보기"><img src="${c.img}" alt="" loading="lazy"><span class="num">${String(i+1).padStart(2,'0')}</span><span class="info"><span class="role">${c.r}</span><b>${c.n}</b>${c.p?'<span class="more">PROMPT ＋</span>':''}</span></button>`).join('');
+  $('#chars').innerHTML=chars.map((c,i)=>`<button class="ch" type="button" data-i="${i}" aria-label="${c.n} 프롬프트 보기"><img src="${c.img}" alt="" loading="lazy">${c.r&&c.r.split(' · ')[0]==='대표 오너캐'?`<span class="badge" data-t="${c.r.split(' · ')[0]}">${c.r.split(' · ')[0]}</span>`:''}<span class="num">${String(i+1).padStart(2,'0')}</span><span class="info"><b>${c.n}</b>${c.p?'<span class="more">PROMPT ＋</span>':''}</span></button>`).join('');
   const veil=$('#veil'), sheet=$('#sheet'), shPre=$('#shPre'), shTabs=$('#shTabs'), shCopy=$('#shCopy'); let opener=null;
   const openSheet=(c,btn)=>{ opener=btn; $('#shName').textContent=c.n; $('#shRole').textContent=c.r;
     const tabs=c.tabs||[['PROMPT',c.p]].concat(c.g?[['NEGATIVE',c.g]]:[]);
@@ -650,11 +943,19 @@ red lips, teeth, open mouth, smile</pre>
 
   /* ── 커플 (여기에 커플을 추가하면 포스터가 하나씩 늘어남) ── */
   const couples=[
-    { id:'wolha', title:'月玲', ko:'월령', en:'WOLRYEONG', pp:'50% 50%', poster:'dream_moon.webp', still:'dream_frame.webp',
-      tag:'代わりに、お前の持つ全てを我に捧げよ。', tagKo:'대신 네가 가진 모든 것을 내게 바쳐.',
-      a:{n:'월하', ja:'月下', role:'드림캐 · 羊の神 · 양의 신', img:'wolha.webp'},
-      b:{n:'이령', ja:'イリョン', role:'드림주 · その花嫁 · 그의 신부', img:'iryeong.webp'},
-      note:{ja:'愛する人の帰還を願った彼女は、羊の花嫁となった。', ko:'사랑하는 이의 귀환을 바랐던 그녀는, 양의 신부가 되었다.'},
+    { id:'wolha', kr:true, koLines:true, sceneImg:'wolha_scene.webp', title:'월령', ko:'월령', en:'WOLRYEONG', pp:'50% 50%', poster:'dream_moon.webp', extraScenes:[{img:'wolha_still2.webp', lines:[
+        ['a','','…가지 마.'],
+        ['b','','언제부터 그리도 천박하게 구걸하셨습니까.'],
+        ['a','','네가 나를 이렇게 만들었잖아.'],
+        ['b','','남 탓하는 버릇은 여전하시군요.'],
+        ['a','','…거짓말이라도 좋으니, 나를 연모한다고 해 줘.'],
+        ['b','','제게 그리도 비참해지고 싶으십니까.'],
+        ['a','','이미 충분히 비참해, 이령아.']
+      ]}],
+      tag:'대신 네가 가진 모든 것을 내게 바쳐.',
+      a:{n:'월하', ja:'月下', role:'드림캐 · 양의 신', img:'wolha2.webp'},
+      b:{n:'이령', ja:'イリョン', role:'드림주 · 그의 신부', img:'iryeong2.webp'},
+      note:{ko:'사랑하는 이의 귀환을 바랐던 그녀는,<br>양의 신부가 되었다.'},
       lines:[
         ['b','結界を解いていただけます？毎日あなたの顔を見ていると、吐き気がするんです。','결계 좀 풀어주시겠어요? 당신 얼굴을 매일 보니 구역질이 나서요.'],
         ['b','神聖な神殿を汚すわけにはいきませんから。','감히 신성한 신전을 더럽힐 수는 없으니까요.'],
@@ -662,28 +963,58 @@ red lips, teeth, open mouth, smile</pre>
         ['b','神様も痛みを感じるんですか？今、それがすごく気になってきました。','신도 고통을 느끼나요? 저 지금 그게 되게 궁금해졌는데.'],
         ['a','刺してみるがいい。我が花嫁の手で流す血ならば、それも悪くない。','찔러 보거라. 내 신부의 손에 흘리는 피라면, 그 또한 나쁘지 않겠구나.'],
         ['a','泣くな。お前の望んだ願いは、もう叶ったではないか。','울지 마라. 네가 원했던 소원은 이미 이루어졌잖느냐.']
+      ]},
+    { id:'chairi', kr:true, title:'낭화', ko:'낭화', en:'NANGHWA', cp:'이리레이', pp:'50% 40%', poster:'chairi_poster.webp',
+      tag:'소위님이 좋아서 큰일이에요. 이제 죽기도 싫어졌거든요.', credit:'ITCHU 님 플롯 「괴수토벌부대 -백호」',
+      a:{n:'차이리', tag:'백호팀 소위', role:'드림캐'},
+      b:{n:'츠바키 레이', tag:'전투지원팀 하사', role:'드림주'},
+      note:{ko:'감정을 삼키는 데 익숙한 남자에게,<br>사랑을 숨길 줄 모르는 여자가 다가왔다.'},
+      scenes:[
+        {img:'chairi_battle.webp', loc:'괴수토벌 · 전장', lines:[
+          ['b','야타아! 소위님, 방금 거 보셨습니까? 레이, 전부 처리했습니다!'],
+          ['a','봤습니다. …그런데 왜 일부러 맞아주신 겁니까. 피가 이렇게 나는데.'],
+          ['b','에헤헤… 아픈 게 좀 기분 좋아서 말입니다. 다이죠부데스! 금방 낫습니다!'],
+          ['a','레이 하사가 다치는 건 제가 싫습니다. 다음엔 제 뒤에 계세요.'],
+          ['b','에에…… 모오, 히도이데스! 레이도 싸우고 싶단 말입니다!']
+        ]},
+        {img:'chairi_comfort.webp', loc:'숙소 · 밤', lines:[
+          ['b','고멘나사이… 레이, 울면 안 되는데. 이러면 싫어하실 텐데…'],
+          ['a','누가 그런 말을 했습니까. 저는 하나도 싫지 않아요.'],
+          ['b','…이리상은, 레이가 이렇게 굴어도 괜찮습니까?'],
+          ['a','괜찮습니다. 울고 싶으면 울어요. 레이 씨가 다 울 때까지 여기 있을게요.'],
+          ['b','레이, 이런 거 바라면 안 되는 거 알아요. 그래도… 조금만 더 이렇게 있어 주세요.']
+        ]}
       ]}
   ];
   $('#menuCouples').innerHTML=couples.map(c=>`<button class="item" type="button" data-to="cp-${c.id}"><b>DREAM · ${c.en}</b><span>드림 · ${c.ko}</span></button>`).join('');
-  $('#coupleList').innerHTML=couples.map((c,ci)=>`<section class="page sec" id="cp-${c.id}" aria-label="스핀오프 ${c.ko}"><article class="couple" data-c="${ci}">
+  const scenesOf=c=>c.scenes||(c.lines&&c.lines.length?[{lines:c.lines, img:c.sceneImg}]:[]).concat(c.extraScenes||[]);
+  $('#coupleList').innerHTML=couples.map((c,ci)=>{
+    const sub=(c.kr||c.koLines)?'<span class="k1"></span>':'<span class="ja" lang="ja"></span><span class="ko"></span>';
+    const pair=c.a.img&&c.b.img
+      ?`<div class="pair rv"><figure><img src="${c.a.img}" alt="${c.a.n}" loading="lazy"><figcaption><b>${c.a.n}</b><small lang="ja">${c.a.role}</small></figcaption></figure><figure><img src="${c.b.img}" alt="${c.b.n}" loading="lazy"><figcaption><b>${c.b.n}</b><small lang="ja">${c.b.role}</small></figcaption></figure></div>`
+      :`<div class="wed-owners rv"><div><small>${c.a.tag||''}</small><b>${c.a.n}</b><span>${c.a.role}</span></div><i aria-hidden="true">×</i><div><small>${c.b.tag||''}</small><b>${c.b.n}</b><span>${c.b.role}</span></div></div>`;
+    return `<section class="page sec" id="cp-${c.id}" aria-label="스핀오프 ${c.ko}"><article class="couple${c.kr?' ko-mode':''}" data-c="${ci}">
     <div class="poster rv" style="--pp:${c.pp}"><img src="${c.poster}" alt="" loading="lazy">
-      <div class="pt"><small>DREAM · 드림</small><span class="tg" lang="ja">「${c.tag}」</span><span class="tgk">${c.tagKo}</span></div>
-      <div class="pb"><h3 lang="ja">${c.title}</h3><span class="ko-t">${c.a.n} × ${c.b.n}</span></div>
+      <div class="pt"><small>DREAM · 드림</small><span class="tg"${(c.kr||c.koLines)?'':' lang="ja"'}>「${c.tag}」</span>${c.tagKo?`<span class="tgk">${c.tagKo}</span>`:''}</div>
+      <div class="pb"><h3${c.kr?'':' lang="ja"'}>${c.title}</h3>${c.cp?`<span class="cp-tag">OFFICIAL CP · <b>${c.cp}</b></span>`:''}<span class="ko-t">${c.a.n} × ${c.b.n}</span>${c.credit?`<span class="cp-credit">${c.credit}</span>`:''}</div>
     </div>
-    <div class="pair rv"><figure><img src="${c.a.img}" alt="${c.a.n}" loading="lazy"><figcaption><b>${c.a.n}</b><small lang="ja">${c.a.role}</small></figcaption></figure><figure><img src="${c.b.img}" alt="${c.b.n}" loading="lazy"><figcaption><b>${c.b.n}</b><small lang="ja">${c.b.role}</small></figcaption></figure></div>
-    ${c.note?`<div class="note line rv"><p lang="ja">${c.note.ja}</p><p>${c.note.ko}</p></div>`:''}
-    ${c.lines&&c.lines.length?`<div class="scene rv" data-scene><img alt="" src="${c.lines[0][0]==='a'?c.a.img:c.b.img}"><span class="who"></span><div class="subs"><span class="ja" lang="ja"></span><span class="ko"></span></div></div>
-    <div class="ctrl"><button type="button" data-prev aria-label="이전 대사">◀</button><div class="bar"><i></i></div><span class="n"></span><button type="button" data-next aria-label="다음 대사">▶</button></div>`:''}
+    ${pair}
+    ${c.note?`<div class="note line rv">${c.note.ja?`<p lang="ja">${c.note.ja}</p>`:''}<p>${c.note.ko}</p></div>`:''}
+    ${scenesOf(c).map((s,si)=>`<div class="scene rv${s.img?' wide':''}" data-scene="${si}"><img alt="" src="${s.img||(s.lines[0][0]==='a'?c.a.img:c.b.img)}">${s.loc?`<span class="loc">${s.loc}</span>`:''}<span class="who"></span><div class="subs">${sub}</div></div>
+    <div class="ctrl"><button type="button" data-prev aria-label="이전 대사">◀</button><div class="bar"><i></i></div><span class="n"></span><button type="button" data-next aria-label="다음 대사">▶</button></div>`).join('')}
     ${c.still?`<div class="wide-still rv"><img src="${c.still}" alt="${c.a.n}와 ${c.b.n}" loading="lazy"></div>`:''}
-  </article></section>`).join('');
+  </article></section>`; }).join('');
   $$('.couple').forEach(el=>{
-    const c=couples[+el.dataset.c]; if(!c.lines||!c.lines.length) return;
-    const sc=el.querySelector('[data-scene]'), img=sc.querySelector('img'), who=sc.querySelector('.who'), subs=sc.querySelector('.subs'), bar=el.querySelector('.bar i'), n=el.querySelector('.n'), pv=el.querySelector('[data-prev]'), nx=el.querySelector('[data-next]'); let i=0;
-    const show=k=>{ i=k; const L=c.lines[k], ch=L[0]==='a'?c.a:c.b; subs.classList.add('swap');
-      setTimeout(()=>{ img.src=ch.img; who.textContent=ch.ja+' · SCENE '+String(k+1).padStart(2,'0'); subs.children[0].textContent=L[1]; subs.children[1].textContent=L[2]; subs.classList.remove('swap'); },reduce?0:280);
-      bar.style.width=((k+1)/c.lines.length*100)+'%'; n.textContent=(k+1)+'/'+c.lines.length; pv.disabled=k===0; nx.disabled=k===c.lines.length-1; };
-    pv.addEventListener('click',()=>i>0&&show(i-1)); nx.addEventListener('click',()=>i<c.lines.length-1&&show(i+1)); sc.addEventListener('click',()=>show((i+1)%c.lines.length));
-    show(0);
+    const c=couples[+el.dataset.c], all=scenesOf(c);
+    el.querySelectorAll('[data-scene]').forEach(sc=>{
+      const s=all[+sc.dataset.scene], lines=s.lines, ctrl=sc.nextElementSibling;
+      const img=sc.querySelector('img'), who=sc.querySelector('.who'), subs=sc.querySelector('.subs'), bar=ctrl.querySelector('.bar i'), n=ctrl.querySelector('.n'), pv=ctrl.querySelector('[data-prev]'), nx=ctrl.querySelector('[data-next]'); let i=0;
+      const show=k=>{ i=k; const L=lines[k], ch=L[0]==='a'?c.a:c.b; subs.classList.add('swap');
+        setTimeout(()=>{ if(!s.img) img.src=ch.img; who.textContent=((c.kr||c.koLines)?ch.n:ch.ja)+' · SCENE '+String(k+1).padStart(2,'0'); subs.dataset.w=L[0]; subs.children[0].textContent=c.koLines?L[2]:L[1]; if(subs.children[1]) subs.children[1].textContent=L[2]; subs.classList.remove('swap'); },reduce?0:280);
+        bar.style.width=((k+1)/lines.length*100)+'%'; n.textContent=(k+1)+'/'+lines.length; pv.disabled=k===0; nx.disabled=k===lines.length-1; };
+      pv.addEventListener('click',()=>i>0&&show(i-1)); nx.addEventListener('click',()=>i<lines.length-1&&show(i+1)); sc.addEventListener('click',()=>show((i+1)%lines.length));
+      show(0);
+    });
   });
 
   /* ── 스페셜 땡스 ── */
@@ -695,16 +1026,19 @@ red lips, teeth, open mouth, smile</pre>
     {n:'지누', id:'@jikiki_5', u:'https://x.com/jikiki_5', img:'pal_jinu.jpg'},
     {n:'시엘', id:'blue_ciels.luv3r.me', u:'https://blue_ciels.luv3r.me/', img:'ciel_pal.jpg'},
     {n:'루', id:'ru_mini.luv3r.me', u:'https://ru_mini.luv3r.me/', img:'pal_ru.jpg'},
-    {n:'영일', id:'0x206f-archive.vercel.app', u:'https://0x206f-archive.vercel.app/', img:'yeongil_pal.jpg'},
-    {n:'허거덩', id:'남편 토우마', u:'https://x.com/ouoeeee0', img:'husband_pal.jpg', husband:1}
+    {n:'리엔', id:'reinend.vercel.app', u:'https://reinend.vercel.app/', img:'yeongil_pal.jpg'},
+    {n:'도파민중독', id:'jmj.luv3r.me', u:'https://jmj.luv3r.me/', img:'dopamine.webp'},
+    {n:'삐약', id:'ppiyak_boss.luv3r.me', u:'https://ppiyak_boss.luv3r.me/', img:'ppiyak.webp'},
+    {n:'유나', id:'yuna222.naru.pub', u:'https://yuna222.naru.pub/desktop/', img:'yuna_pal.jpg'},
+    {n:'리원', id:'leewon08-hue.github.io', u:'https://leewon08-hue.github.io/prompt-archive/', img:'liwon_pal.jpg'}
   ];
-  $('#thanksList').innerHTML=guests.map(g=>{ const inner=`<span class="av"><img src="${g.img}" alt="" loading="lazy"></span><b>${g.n}</b><span>${g.id}</span>`; const cls='tk rv'+(g.husband?' hb':''); return g.u?`<a class="${cls}" href="${g.u}" target="_blank" rel="noopener">${inner}</a>`:`<div class="${cls}">${inner}</div>`; }).join('');
+  $('#thanksList').innerHTML=guests.map(g=>{ const inner=`<span class="av">${g.img?`<img src="${g.img}" alt="" loading="lazy">`:`<span class="av-ph">${g.n.slice(0,1)}</span>`}</span><b>${g.n}</b><span>${g.id}</span>`; const cls='tk rv'+(g.husband?' hb':''); return g.u?`<a class="${cls}" href="${g.u}" target="_blank" rel="noopener">${inner}</a>`:`<div class="${cls}">${inner}</div>`; }).join('');
 
   /* ── 이동 · 메뉴 · 나타나기 ── */
   const menu=$('#menu');
   $('#menuBtn').addEventListener('click',()=>{ menu.classList.add('on'); $('#menuClose').focus(); });
   $('#menuClose').addEventListener('click',()=>{ menu.classList.remove('on'); $('#menuBtn').focus(); });
-  const pages=$$('.page'), names=pages.map(p=>p.id==='top'?'KEY VISUAL':p.id==='end'?'FIN':p.id.startsWith('cp-')?'DREAM':(p.querySelector('.sh b')?.textContent||p.id).toUpperCase());
+  const pages=$$('.page'), names=pages.map(p=>p.id==='top'?'HOME':p.id==='end'?'SEE YOU':p.id.startsWith('cp-')?'DREAM':(p.querySelector('.sh b')?.textContent||p.id).toUpperCase());
   const pgDots=$('#pgDots'), pgName=$('#pgName'), pgPrev=$('#pgPrev'), pgNext=$('#pgNext'), nav=$('#nav');
   pgDots.innerHTML=pages.map(()=>'<i></i>').join('');
   const dots=[...pgDots.children]; let cur=-1;
