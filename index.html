@@ -7,6 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;800&family=Nanum+Myeongjo:wght@700;800&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+KR:wght@400;700&family=Oswald:wght@300;500&family=IBM+Plex+Mono:wght@300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Playfair+Display:ital,wght@1,800&display=swap" rel="stylesheet">
 <style>
   /* VOICE  지금 개봉하는 일본 영화의 공식 사이트. 나른한 주인공이 자막으로 말을 건다
      IDEA   극장 포스터와 공식 사이트: 키 비주얼 → 스틸 → 캐릭터 → 커플 스핀오프 → 스페셜 땡스 → 빌링 블록
@@ -179,9 +180,54 @@
   /* 캐릭터 */
   .chars{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px}
   
+  .cp-pair{grid-column:1/-1; position:relative; overflow:hidden; padding:12px 10px 10px; border:1px solid #c4373c55; background:linear-gradient(#fff6,#fff0); box-shadow:inset 0 0 0 3px var(--bk), inset 0 0 0 4px #c4373c26}
+  .cp-head{display:flex; align-items:center; justify-content:center; gap:8px; margin:0 0 10px; font-size:12px; font-weight:700; color:var(--ink); letter-spacing:.02em}
+  .cp-head span{font-family:var(--f-bill); font-size:9.5px; letter-spacing:.24em; color:#fff; background:var(--red); padding:3px 8px 2px}
+  .cp-head i{font-style:normal; color:var(--red)}
+  .cp-pair[data-k="드림"]{border-color:#a8743a66; box-shadow:inset 0 0 0 3px var(--bk), inset 0 0 0 4px #a8743a33}
+  .cp-pair[data-k="드림"] .cp-head span{background:#a8743a; font-family:var(--f-ko); letter-spacing:.12em}
+  .cp-pair[data-k="드림"] .cp-head i,.cp-pair[data-k="드림"] .cp-heart{color:#a8743a}
+  .ch .badge[data-t="번외"]{--tc:#8a7461; --ti:"✕"}
+  .ch .info .note{all:unset; display:block; margin-top:-4px; font-size:11.5px; font-weight:700; color:#ffffffcc; letter-spacing:.04em}
+  .ex-box{grid-column:1/-1; position:relative; overflow:hidden; padding:14px 12px 12px; border:2px solid var(--ink); background:#fff8}
+  .ex-ribbon{position:absolute; z-index:5; top:16px; left:-34px; width:130px; padding:5px 0; text-align:center; transform:rotate(-45deg); background:var(--ink); color:#fff6ea; font-size:12px; font-weight:800; letter-spacing:.3em; text-indent:.3em; box-shadow:0 3px 8px #0004}
+  .ex-warn{margin:12px 0 0; padding:5px; background:repeating-linear-gradient(-45deg,#f2c230 0 12px,#2b241f 12px 24px)}
+  .ex-warn span{display:block; overflow:hidden; white-space:nowrap; padding:7px 0; background:#f2c230; color:#2b241f; font-size:15px; font-weight:900; letter-spacing:.14em; border:2px solid #2b241f}
+  .ex-warn em{display:inline-block; font-style:normal; animation:exMarq 9s linear infinite}
+  .ex-warn i{display:inline-block; width:6px; height:6px; margin:0 16px; vertical-align:3px; background:#2b241f; transform:rotate(45deg)}
+  @keyframes exMarq{to{transform:translateX(-50%)}}
+  @media (prefers-reduced-motion: reduce){.ex-warn em{animation:none}}
+  .cp-pair[data-k="자관"]{border-color:#3b2a2055; box-shadow:inset 0 0 0 3px var(--bk), inset 0 0 0 4px #3b2a2026}
+  .cp-pair[data-k="자관"] .cp-head span{background:#3b2a20; font-family:var(--f-ko); letter-spacing:.12em}
+  .cp-pair[data-k="자관"] .cp-head i,.cp-pair[data-k="자관"] .cp-heart{color:#3b2a20}
+  .cp-ribbon{position:absolute; z-index:5; top:16px; right:-34px; width:130px; padding:5px 0; text-align:center; transform:rotate(45deg); background:var(--red); color:#fff6ea; font-size:12px; font-weight:800; letter-spacing:.3em; text-indent:.3em; box-shadow:0 3px 8px #0004}
+  .cp-pair[data-k="드림"] .cp-ribbon{background:#a8743a}
+  .cp-pair[data-k="자관"] .cp-ribbon{background:#3b2a20}
+  .cp-cards{position:relative; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:10px}
+  .cp-heart{position:absolute; z-index:4; left:50%; top:50%; width:34px; height:34px; margin:-17px 0 0 -17px; display:grid; place-items:center; border-radius:50%; background:var(--bk); color:var(--red); font-size:16px; box-shadow:0 0 0 1px #c4373c55, 0 4px 10px #0003; animation:cpBeat 1.6s ease-in-out infinite; pointer-events:none}
+  @keyframes cpBeat{0%,100%{transform:scale(1)} 15%{transform:scale(1.18)} 30%{transform:scale(1)} 45%{transform:scale(1.12)}}
+  @media (prefers-reduced-motion: reduce){.cp-heart{animation:none}}
+
+  /* 커플 페이지 파스텔 */
+  #couples .cp-pair[data-k="드림"]{border:1px solid #9fcdee; background:linear-gradient(160deg,#eaf6ff,#f6fbff); box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px #bfe0f6}
+  #couples .cp-pair[data-k="자관"]{border:1px solid #f3b3c6; background:linear-gradient(160deg,#fff0f4,#fff8fa); box-shadow:inset 0 0 0 3px #fff, inset 0 0 0 4px #f8cfdb}
+  #couples .cp-pair[data-k="드림"] .cp-ribbon{background:#bfe2fa; color:#3f6f94; box-shadow:0 3px 8px #6fa7d040}
+  #couples .cp-pair[data-k="자관"] .cp-ribbon{background:#fcd0dd; color:#b4536f; box-shadow:0 3px 8px #e27f9c40}
+  #couples .cp-pair[data-k="드림"] .cp-heart{background:#fff; color:#7fb8e2; box-shadow:0 0 0 2px #bfe2fa, 0 4px 10px #6fa7d040}
+  #couples .cp-pair[data-k="자관"] .cp-heart{background:#fff; color:#ef8fac; box-shadow:0 0 0 2px #fcd0dd, 0 4px 10px #e27f9c40}
+  #couples .ch .badge{background:#fffffff0}
+  #couples .ch .badge[data-t="드림"]{--tc:#4f86b0}
+  #couples .ch .badge[data-t="자관"]{--tc:#c0607d}
   .ch{position:relative; aspect-ratio:2/3; overflow:hidden; background:var(--bk3); text-align:left}
   .ch img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%; transition:transform .8s cubic-bezier(.2,.7,.2,1)}
   .ch:hover img,.ch:active img{transform:scale(1.05)}
+  .ch.wide{grid-column:1/-1; aspect-ratio:1216/832; background:#fff}
+  .ch.wide img{object-position:50% 50%}
+  .ch.wide .badge{left:auto; right:10px}
+  .ch.wide .num{right:auto; left:12px}
+  .ch.wide.bl .badge{right:auto; left:10px}
+  .ch.wide.bl .num{left:auto; right:10px}
+  .ch.wide::after{background:linear-gradient(#0000 55%,#000000b3)}
   .ch::after{content:""; position:absolute; inset:0; background:linear-gradient(#0000 40%,#000000e6)}
   .ch .info{position:absolute; z-index:2; left:12px; right:12px; bottom:12px; display:flex; flex-direction:column; gap:6px}
   .ch .role{font-family:var(--f-bill); font-size:9.5px; letter-spacing:.18em; color:var(--gold)}
@@ -519,6 +565,251 @@
   .dl-note p:not([lang]){color:var(--red)!important}
   .wed-hero .loc{z-index:3}
   @keyframes pop{from{opacity:0; transform:scale(.5) translateY(10px)}to{opacity:1; transform:none}}
+
+  /* 사과농장: 독립 테마 — 과일가게 차양 · 깅엄 · 폴라로이드 · 사과 상자 */
+  #apple-farm{
+    --af-red:#cf3a31; --af-deep:#8e211c; --af-leaf:#6c8a35; --af-leaf2:#a9c46a; --af-cream:#fffaf0; --af-paper:#f8f1e1;
+    --af-ink:#3d2f25; --af-mint:#bfe3dd; --af-pink:#f4c3c8; --af-wood:#b9844f;
+    --af-hand:"Gaegu","Noto Sans KR",cursive;
+    --af-apple:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 7.2c-2-1.6-6-1.4-7.3 2.1-1.3 3.6.6 8.6 3.3 10.2 1.3.8 2.6.6 4 .1 1.4.5 2.7.7 4-.1 2.7-1.6 4.6-6.6 3.3-10.2C18 5.8 14 5.6 12 7.2z' fill='%23d23a32'/%3E%3Cpath d='M12 7.2c0-2 .6-3.4 1.8-4.4' stroke='%23704a2a' stroke-width='1.3' fill='none' stroke-linecap='round'/%3E%3Cpath d='M13 4.8c1.6-1.4 3.8-1.4 4.8-.6-1 1.6-3 2.3-4.8.6z' fill='%236f8a3a'/%3E%3Cellipse cx='8.4' cy='10.8' rx='1.2' ry='2' fill='%23fff' opacity='.5'/%3E%3C/svg%3E");
+    --af-petal:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M10 2c4 3 6 8 0 16C4 10 6 5 10 2z' fill='%23f7c6cc'/%3E%3C/svg%3E");
+    position:relative; isolation:isolate; color:var(--af-ink); padding:84px 18px 120px;
+    background:
+      radial-gradient(120% 60% at 50% 0,#fff 0,#fff0 60%),
+      linear-gradient(90deg,#cf3a3109 50%,transparent 0) 0 0/36px 36px,
+      linear-gradient(#cf3a3109 50%,transparent 0) 0 0/36px 36px,
+      var(--af-paper);
+  }
+  #apple-farm .farm-wrap{position:relative; z-index:1; max-width:680px; margin:auto}
+  #apple-farm img{display:block; width:100%; height:auto}
+
+  /* 떨어지는 사과·꽃잎 */
+  #apple-farm .farm-sky{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+  #apple-farm .farm-sky i{position:absolute; top:-40px; width:18px; height:18px; background:var(--af-apple) center/contain no-repeat; opacity:.75; animation:afFall linear infinite}
+  #apple-farm .farm-sky i.p{background-image:var(--af-petal); width:12px; height:12px; opacity:.9}
+  #apple-farm .farm-sky i:nth-child(1){left:6%;  animation-duration:19s; animation-delay:-2s}
+  #apple-farm .farm-sky i:nth-child(2){left:88%; animation-duration:23s; animation-delay:-11s; width:14px; height:14px}
+  #apple-farm .farm-sky i:nth-child(3){left:22%; animation-duration:16s; animation-delay:-6s}
+  #apple-farm .farm-sky i:nth-child(4){left:70%; animation-duration:21s; animation-delay:-15s}
+  #apple-farm .farm-sky i:nth-child(5){left:47%; animation-duration:26s; animation-delay:-4s}
+  #apple-farm .farm-sky i:nth-child(6){left:94%; animation-duration:18s; animation-delay:-9s}
+  #apple-farm .farm-sky i:nth-child(7){left:3%;  animation-duration:24s; animation-delay:-17s; width:13px; height:13px}
+  #apple-farm .farm-sky i:nth-child(8){left:60%; animation-duration:17s; animation-delay:-13s}
+  @keyframes afFall{0%{transform:translate(0,0) rotate(0)} 50%{transform:translate(18px,1000px) rotate(200deg)} 100%{transform:translate(-6px,2100px) rotate(400deg)}}
+
+  /* 간판 */
+  #apple-farm .farm-head{position:relative; text-align:center; background:var(--af-cream); border-radius:6px 6px 22px 22px; padding:0 14px 26px; box-shadow:0 1px 0 #fff inset,0 14px 30px -18px #8e211c55, 0 0 0 1px #e6d6b8}
+  #apple-farm .farm-awning{height:58px; margin:0 -14px 6px; border-radius:6px 6px 0 0;
+    background:linear-gradient(90deg,#fff6ea 14px,var(--af-red) 14px 42px,#fff6ea 42px) 50% 0/56px 100% repeat-x;
+    -webkit-mask:linear-gradient(#000,#000) top/100% 44px no-repeat, radial-gradient(circle 14px at 14px 44px,#000 13.5px,transparent 14px) 50% 0/28px 58px repeat-x;
+            mask:linear-gradient(#000,#000) top/100% 44px no-repeat, radial-gradient(circle 14px at 14px 44px,#000 13.5px,transparent 14px) 50% 0/28px 58px repeat-x;
+    filter:drop-shadow(0 3px 0 #0000)}
+  #apple-farm .farm-arch{display:block; width:min(300px,86%); margin:4px auto -8px; overflow:visible}
+  #apple-farm .farm-arch text{font:700 11px var(--f-ko); letter-spacing:.14em; fill:var(--af-leaf)}
+  #apple-farm .farm-mascot{width:58px; height:58px; margin:0 auto; background:var(--af-apple) center/contain no-repeat; filter:drop-shadow(0 6px 4px #8e211c33); animation:afBob 2.8s ease-in-out infinite; transform-origin:50% 90%}
+  @keyframes afBob{0%,100%{transform:translateY(0) rotate(-6deg)} 50%{transform:translateY(-6px) rotate(6deg)}}
+  #apple-farm h2{font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:800; font-size:clamp(46px,14vw,70px); line-height:1.05; margin:4px 0 12px; color:var(--af-red); letter-spacing:-.02em; text-shadow:0 2px 0 #fff, 0 4px 0 #f1d6c8}
+  #apple-farm h2 em{font-style:normal; color:var(--af-leaf)}
+  #apple-farm .farm-status{display:inline-flex; align-items:center; gap:7px; background:#eef3dc; border:1px solid #cfdca8; border-radius:30px; padding:6px 14px 6px 11px; font-size:11.5px; font-weight:700; color:#4b6127}
+  #apple-farm .farm-status i{width:7px; height:7px; border-radius:50%; background:#6fb03a; box-shadow:0 0 0 0 #6fb03a88; animation:afPulse 1.8s infinite}
+  @keyframes afPulse{70%{box-shadow:0 0 0 8px #6fb03a00} 100%{box-shadow:0 0 0 0 #6fb03a00}}
+
+  /* 레이스 */
+  #apple-farm .farm-lace{height:16px; margin:-2px 10px 0;
+    background:radial-gradient(circle at 50% 4px,#e4d3b5 1.7px,transparent 2.2px) 0 0/18px 16px repeat-x,
+               radial-gradient(circle at 50% 0,var(--af-cream) 9px,transparent 9.5px) 0 0/18px 16px repeat-x}
+
+  /* 흐르는 띠 */
+  #apple-farm .farm-ribbon{margin:22px -18px 18px; background:var(--af-red); color:#fff6ea; overflow:hidden; white-space:nowrap; transform:rotate(-2deg); box-shadow:0 6px 14px -8px #8e211c99}
+  #apple-farm .farm-ribbon div{display:inline-block; padding:9px 0; font:700 11px var(--f-ko); letter-spacing:.2em; animation:afMarq 18s linear infinite}
+  #apple-farm .farm-ribbon b{display:inline-block; width:12px; height:12px; margin:0 14px; vertical-align:-1px; background:var(--af-apple) center/contain no-repeat; filter:brightness(0) invert(.96) sepia(.2)}
+  @keyframes afMarq{to{transform:translateX(-50%)}}
+
+  /* 대표 이미지 */
+  #apple-farm .farm-hero{position:relative; margin:0; padding:10px; background:#fff; border-radius:18px; box-shadow:0 0 0 1px #ead9bd, 0 22px 40px -24px #8e211c66}
+  #apple-farm .farm-hero .pic{position:relative; border-radius:14px; overflow:hidden; padding:12px;
+    background:
+      linear-gradient(90deg,#e0524a40 50%,transparent 0) 0 0/24px 24px,
+      linear-gradient(#e0524a40 50%,transparent 0) 0 0/24px 24px,
+      #fff4ef}
+  #apple-farm .farm-hero .pic > div{border-radius:9px; overflow:hidden; background:#fff; box-shadow:0 0 0 1px #f0d9cf}
+  #apple-farm .farm-hero img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  #apple-farm .farm-hero:hover img{transform:scale(1.03)}
+  #apple-farm .farm-tag{position:absolute; top:-8px; right:16px; z-index:2; width:78px; padding:20px 6px 10px; text-align:center; background:var(--af-cream); color:var(--af-deep);
+    clip-path:polygon(22% 0,78% 0,100% 16%,100% 100%,0 100%,0 16%); filter:drop-shadow(0 4px 4px #0002);
+    transform:rotate(7deg); transform-origin:50% 0; animation:afSwing 3.6s ease-in-out infinite; font:700 9px/1.45 var(--f-ko); letter-spacing:.08em}
+  #apple-farm .farm-tag::before{content:""; position:absolute; top:7px; left:50%; width:8px; height:8px; margin-left:-4px; border-radius:50%; background:#e9dcc3; box-shadow:inset 0 1px 1px #0003}
+  #apple-farm .farm-tag big{display:block; font-family:var(--af-hand); font-size:22px; line-height:1; color:var(--af-red); letter-spacing:0; margin:2px 0}
+  @keyframes afSwing{0%,100%{transform:rotate(7deg)} 50%{transform:rotate(-3deg)}}
+  #apple-farm .farm-hero figcaption{display:flex; align-items:center; justify-content:center; gap:8px; padding:12px 6px 4px; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--af-deep)}
+
+  /* 안내문 */
+  #apple-farm .farm-note{position:relative; margin:30px 0 30px; padding:32px 20px 58px; background:var(--af-cream); border-radius:4px; line-height:1.85; font-size:13px; word-break:keep-all;
+    box-shadow:0 0 0 1px #ead9bd, 0 16px 30px -22px #3d2f2566}
+  #apple-farm .farm-note::before{content:""; position:absolute; left:0; right:0; top:0; height:12px; border-radius:4px 4px 0 0;
+    background:linear-gradient(90deg,#cf3a3166 50%,transparent 0) 0 0/12px 12px, linear-gradient(#cf3a3166 50%,transparent 0) 0 0/12px 12px, #fff}
+  #apple-farm .farm-note::after{content:""; position:absolute; top:-12px; left:50%; width:30px; height:30px; margin-left:-15px; background:var(--af-apple) center/contain no-repeat; filter:drop-shadow(0 3px 2px #0003)}
+  #apple-farm .farm-note strong{display:block; color:var(--af-red); font-family:"Nanum Myeongjo",serif; font-size:17px; font-weight:800; margin-bottom:6px; letter-spacing:-.02em}
+  #apple-farm .farm-note p{margin:0; padding-right:4px}
+  #apple-farm .farm-stamp{position:absolute; right:16px; bottom:-22px; width:84px; height:84px; display:grid; place-items:center; text-align:center; border-radius:50%;
+    border:2px solid #c8322bcc; box-shadow:inset 0 0 0 3px var(--af-cream), inset 0 0 0 4.5px #c8322bb3; color:#c8322b; background:#fffaf0e6;
+    font:800 11.5px/1.3 var(--f-ko); letter-spacing:.04em; transform:rotate(-14deg); mix-blend-mode:multiply}
+
+  /* 수확 기록 */
+  #apple-farm .farm-log-head{display:flex; align-items:center; gap:10px; margin:44px 0 18px; font-size:10.5px; font-weight:700; letter-spacing:.22em; color:var(--af-leaf)}
+  #apple-farm .farm-log-head::before,#apple-farm .farm-log-head::after{content:""; flex:1; height:1px; background:repeating-linear-gradient(90deg,#a9b98a 0 5px,transparent 5px 9px)}
+  #apple-farm .farm-gallery{display:grid; grid-template-columns:1fr 1fr; gap:16px 14px; padding:0 4px}
+  #apple-farm .farm-gallery figure{position:relative; margin:0; padding:7px 7px 0; background:#fff; box-shadow:0 1px 0 #ead9bd, 0 14px 22px -14px #3d2f2577; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  #apple-farm .farm-gallery figure:nth-child(1){transform:rotate(-3deg)}
+  #apple-farm .farm-gallery figure:nth-child(2){transform:rotate(2.5deg) translateY(14px)}
+  #apple-farm .farm-gallery figure:hover{transform:rotate(0) translateY(-4px) scale(1.02); z-index:2}
+  #apple-farm .farm-gallery figure::before{content:""; position:absolute; z-index:2; top:-9px; left:50%; width:58px; height:18px; margin-left:-29px; background:#bfe3ddcc; transform:rotate(-4deg); box-shadow:0 1px 2px #0001}
+  #apple-farm .farm-gallery figure:nth-child(2)::before{background:#f4c3c8cc; transform:rotate(5deg)}
+  #apple-farm .farm-gallery .ph{background:linear-gradient(160deg,#eaf6f2,#fdf1ee)}
+  #apple-farm .farm-gallery figure:nth-child(2) .ph{background:linear-gradient(160deg,#fdeef0,#f3f7e6)}
+  #apple-farm .farm-gallery img{mix-blend-mode:multiply}
+  #apple-farm .farm-gallery figcaption{padding:8px 2px 10px; text-align:center; font-family:var(--af-hand); font-weight:700; font-size:17px; color:var(--af-deep); line-height:1}
+
+  /* 과일 스티커 */
+  #apple-farm .farm-sticker{position:relative; width:230px; height:180px; margin:56px auto 8px; display:grid; place-items:center; text-align:center;
+    transform:rotate(-6deg); transition:transform .5s cubic-bezier(.2,.7,.2,1); filter:drop-shadow(0 10px 14px #8e211c33) drop-shadow(0 1px 1px #0002)}
+  #apple-farm .farm-sticker:hover{transform:rotate(-2deg) scale(1.04)}
+  #apple-farm .farm-sticker .base{position:absolute; inset:0; border-radius:50%; background:var(--af-red)}
+  #apple-farm .farm-sticker .base::before{content:""; position:absolute; inset:7px; border-radius:50%; background:var(--af-cream); box-shadow:inset 0 0 0 2px var(--af-red), inset 0 0 0 5px var(--af-cream), inset 0 0 0 6px #cf3a3155}
+  #apple-farm .farm-sticker .base::after{content:""; position:absolute; inset:0; border-radius:50%; background:linear-gradient(115deg,#fff0 30%,#ffffff8c 42%,#fff0 52%); pointer-events:none}
+  #apple-farm .farm-sticker .arc{position:absolute; inset:0; width:100%; height:100%; overflow:visible}
+  #apple-farm .farm-sticker .arc text{font:800 10.5px var(--f-ko); letter-spacing:.32em; fill:var(--af-leaf)}
+  #apple-farm .farm-sticker .in{position:relative; padding-top:6px}
+  #apple-farm .farm-sticker .in i{display:block; width:28px; height:28px; margin:0 auto 2px; background:var(--af-apple) center/contain no-repeat}
+  #apple-farm .farm-sticker b{display:block; font:800 19px/1.15 var(--f-ko); color:var(--af-red); letter-spacing:-.02em}
+  #apple-farm .farm-sticker b big{display:block; font-family:"Playfair Display",Georgia,serif; font-style:italic; font-size:38px; line-height:1; letter-spacing:-.02em}
+  #apple-farm .farm-sticker small{display:inline-block; margin-top:6px; padding:2px 10px; border-radius:20px; background:var(--af-red); color:#fff6ea; font:700 9px var(--f-ko); letter-spacing:.24em}
+  #apple-farm .farm-sticker .peel{position:absolute; top:4px; right:20px; width:34px; height:34px; border-radius:0 0 0 70%; background:linear-gradient(225deg,#f3e7d2 0 45%,#e2d2b4 46%,#fffaf0); box-shadow:-3px 3px 5px #0002; transform:rotate(8deg)}
+
+  @media (prefers-reduced-motion: reduce){
+    #apple-farm .farm-sky{display:none}
+    #apple-farm .farm-mascot,#apple-farm .farm-tag,#apple-farm .farm-status i,#apple-farm .farm-ribbon div{animation:none}
+  }
+  /* 나비: 독립 테마 — 더스티 블루 · 아이보리 레이스 · 검은 벨벳 리본 · 고양이 발자국 */
+  #nabi{
+    --nb-blue:#7f95ad; --nb-deep:#3e4f66; --nb-ivory:#fbf7ee; --nb-lace:#e6dcc6; --nb-pink:#f0b6c0; --nb-ink:#2f3542; --nb-bow:#2a2a2f;
+    --nb-hand:"Gaegu","Noto Sans KR",cursive;
+    --nb-paw:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%237f95ad'%3E%3Cellipse cx='12' cy='16' rx='5.2' ry='4.4'/%3E%3Cellipse cx='5.2' cy='10.4' rx='2.1' ry='2.7'/%3E%3Cellipse cx='9.4' cy='6.4' rx='2.1' ry='2.8'/%3E%3Cellipse cx='14.6' cy='6.4' rx='2.1' ry='2.8'/%3E%3Cellipse cx='18.8' cy='10.4' rx='2.1' ry='2.7'/%3E%3C/svg%3E");
+    --nb-pawp:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23f0b6c0'%3E%3Cellipse cx='12' cy='16' rx='5.2' ry='4.4'/%3E%3Cellipse cx='5.2' cy='10.4' rx='2.1' ry='2.7'/%3E%3Cellipse cx='9.4' cy='6.4' rx='2.1' ry='2.8'/%3E%3Cellipse cx='14.6' cy='6.4' rx='2.1' ry='2.8'/%3E%3Cellipse cx='18.8' cy='10.4' rx='2.1' ry='2.7'/%3E%3C/svg%3E");
+    position:relative; isolation:isolate; color:var(--nb-ink); padding:84px 18px 120px;
+    background:
+      radial-gradient(120% 55% at 50% 0,#fff 0,#fff0 60%),
+      radial-gradient(circle,#7f95ad1f 1.6px,transparent 2px) 0 0/22px 22px,
+      radial-gradient(circle,#7f95ad14 1.6px,transparent 2px) 11px 11px/22px 22px,
+      #eef1f3;
+  }
+  #nabi .nb-wrap{position:relative; z-index:1; max-width:680px; margin:auto}
+  #nabi img{display:block; width:100%; height:auto}
+
+  /* 발자국 */
+  #nabi .nb-paws{position:absolute; inset:0; overflow:hidden; pointer-events:none; z-index:0}
+  #nabi .nb-paws i{position:absolute; width:20px; height:20px; background:var(--nb-paw) center/contain no-repeat; opacity:0; animation:nbStep 9s ease-in-out infinite}
+  #nabi .nb-paws i.p{background-image:var(--nb-pawp)}
+  #nabi .nb-paws i:nth-child(1){left:7%;  top:18%;  transform:rotate(20deg);  animation-delay:0s}
+  #nabi .nb-paws i:nth-child(2){left:13%; top:21%;  transform:rotate(26deg);  animation-delay:.6s}
+  #nabi .nb-paws i:nth-child(3){left:84%; top:38%;  transform:rotate(-24deg); animation-delay:2.4s}
+  #nabi .nb-paws i:nth-child(4){left:90%; top:41%;  transform:rotate(-18deg); animation-delay:3s}
+  #nabi .nb-paws i:nth-child(5){left:5%;  top:62%;  transform:rotate(14deg);  animation-delay:4.6s}
+  #nabi .nb-paws i:nth-child(6){left:11%; top:65%;  transform:rotate(22deg);  animation-delay:5.2s}
+  #nabi .nb-paws i:nth-child(7){left:86%; top:82%;  transform:rotate(-30deg); animation-delay:6.6s}
+  #nabi .nb-paws i:nth-child(8){left:92%; top:85%;  transform:rotate(-22deg); animation-delay:7.2s}
+  @keyframes nbStep{0%,100%{opacity:0} 10%,55%{opacity:.6} 70%{opacity:0}}
+
+  /* 간판 */
+  #nabi .nb-head{position:relative; text-align:center; padding:26px 14px 30px; background:var(--nb-ivory); border-radius:160px 160px 20px 20px; box-shadow:0 0 0 1px var(--nb-lace), 0 0 0 7px #fffdf8, 0 0 0 8px #d8dee6, 0 18px 30px -20px #3e4f6688}
+  #nabi .nb-ears{position:absolute; top:-24px; left:50%; width:150px; height:40px; margin-left:-75px; pointer-events:none}
+  #nabi .nb-ears::before,#nabi .nb-ears::after{content:""; position:absolute; bottom:0; width:46px; height:44px; background:var(--nb-blue); clip-path:polygon(50% 0,100% 100%,0 100%); border-radius:6px}
+  #nabi .nb-ears::before{left:4px; transform:rotate(-14deg); animation:nbEarL 4s ease-in-out infinite; transform-origin:50% 100%}
+  #nabi .nb-ears::after{right:4px; transform:rotate(14deg); animation:nbEarR 4s ease-in-out infinite; transform-origin:50% 100%}
+  #nabi .nb-ears i{position:absolute; bottom:2px; width:24px; height:24px; background:var(--nb-pink); clip-path:polygon(50% 0,100% 100%,0 100%); z-index:1}
+  #nabi .nb-ears i:first-child{left:15px; transform:rotate(-14deg); animation:nbEarL 4s ease-in-out infinite; transform-origin:50% 140%}
+  #nabi .nb-ears i:last-child{right:15px; transform:rotate(14deg); animation:nbEarR 4s ease-in-out infinite; transform-origin:50% 140%}
+  @keyframes nbEarL{0%,86%,100%{transform:rotate(-14deg)} 90%{transform:rotate(-26deg)} 94%{transform:rotate(-12deg)}}
+  @keyframes nbEarR{0%,40%,100%{transform:rotate(14deg)} 44%{transform:rotate(26deg)} 48%{transform:rotate(12deg)}}
+  #nabi .nb-arch{display:block; width:min(280px,84%); margin:0 auto -6px; overflow:visible}
+  #nabi .nb-arch text{font:700 11px var(--f-ko); letter-spacing:.2em; fill:var(--nb-blue)}
+  #nabi .nb-bow{display:block; width:54px; margin:2px auto 0; animation:nbBow 3.2s ease-in-out infinite; transform-origin:50% 40%}
+  @keyframes nbBow{0%,100%{transform:rotate(-4deg)} 50%{transform:rotate(4deg)}}
+  #nabi h2{font-family:"Playfair Display",Georgia,serif; font-style:italic; font-weight:800; font-size:clamp(44px,13vw,68px); line-height:1.05; margin:4px 0 14px; color:var(--nb-deep); letter-spacing:-.02em; text-shadow:0 2px 0 #fff,0 4px 0 #dfe5ec}
+  #nabi h2 em{font-style:normal; color:var(--nb-pink)}
+  #nabi .nb-pill{display:inline-flex; align-items:center; gap:7px; padding:6px 14px 6px 10px; border-radius:30px; background:var(--nb-bow); color:var(--nb-ivory); font-size:11.5px; font-weight:700; letter-spacing:.04em}
+  #nabi .nb-pill i{width:13px; height:13px; background:var(--nb-pawp) center/contain no-repeat}
+
+  /* 레이스 */
+  #nabi .nb-lace{height:18px; margin:7px 26px 0;
+    background:radial-gradient(circle at 50% 5px,#d9cfb8 1.8px,transparent 2.3px) 50% 0/20px 18px repeat-x,
+               radial-gradient(circle at 50% 0,#fffdf8 10px,transparent 10.5px) 50% 0/20px 18px repeat-x}
+
+  /* 흐르는 띠 */
+  #nabi .nb-ribbon{margin:22px -18px 26px; background:var(--nb-blue); color:#fff; overflow:hidden; white-space:nowrap; transform:rotate(2deg); box-shadow:0 6px 14px -8px #3e4f6699; border-top:2px dotted #ffffff88; border-bottom:2px dotted #ffffff88}
+  #nabi .nb-ribbon div{display:inline-block; padding:8px 0; font:700 11px var(--f-ko); letter-spacing:.2em; animation:nbMarq 20s linear infinite}
+  #nabi .nb-ribbon b{display:inline-block; width:12px; height:12px; margin:0 14px; vertical-align:-1px; background:var(--nb-pawp) center/contain no-repeat}
+  @keyframes nbMarq{to{transform:translateX(-50%)}}
+
+  /* 대표 이미지: 아치 창문 + 진주 테두리 */
+  #nabi .nb-hero{position:relative; margin:0 6px; padding:12px; border-radius:220px 220px 22px 22px;
+    background:radial-gradient(circle,#fff 2.4px,#cfd8e2 2.9px,transparent 3.4px) 0 0/12px 12px, var(--nb-blue);
+    box-shadow:0 22px 40px -24px #3e4f66aa}
+  #nabi .nb-hero .win{border-radius:210px 210px 14px 14px; overflow:hidden; background:#fff; box-shadow:0 0 0 3px var(--nb-ivory)}
+  #nabi .nb-hero img{transition:transform 1.2s cubic-bezier(.2,.7,.2,1)}
+  #nabi .nb-hero:hover img{transform:scale(1.03)}
+  #nabi .nb-hero figcaption{position:absolute; left:50%; bottom:-16px; transform:translateX(-50%); white-space:nowrap; padding:7px 16px; border-radius:30px; background:var(--nb-ivory); box-shadow:0 0 0 1px var(--nb-lace), 0 6px 12px -6px #0003; font-size:12px; font-weight:700; letter-spacing:.08em; color:var(--nb-deep)}
+  #nabi .nb-bell{position:absolute; top:52%; right:-6px; z-index:2; width:34px; height:34px; border-radius:50%; background:radial-gradient(circle at 35% 30%,#fff7c8,#e4b94a 45%,#a77a1c); box-shadow:0 4px 8px #0003; animation:nbRing 3s ease-in-out infinite; transform-origin:50% -10px}
+  #nabi .nb-bell::before{content:""; position:absolute; left:50%; top:55%; width:4px; height:10px; margin-left:-2px; border-radius:2px; background:#6d4d12}
+  #nabi .nb-bell::after{content:""; position:absolute; left:3px; right:3px; top:44%; height:2px; background:#a77a1c}
+  @keyframes nbRing{0%,70%,100%{transform:rotate(0)} 76%{transform:rotate(16deg)} 84%{transform:rotate(-12deg)} 92%{transform:rotate(6deg)}}
+
+  /* 프로필 태그 */
+  #nabi .nb-card{position:relative; margin:44px 0 0; padding:26px 20px 22px; background:var(--nb-ivory); border-radius:6px; box-shadow:0 0 0 1px var(--nb-lace), 0 16px 30px -22px #2f354266}
+  #nabi .nb-card::before{content:""; position:absolute; left:50%; top:-13px; width:46px; height:26px; margin-left:-23px;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 26'%3E%3Cpath d='M23 13C17 3 5 1 3 7s6 12 20 6zM23 13c6-10 18-12 20-6s-6 12-20 6z' fill='%232a2a2f'/%3E%3Cpath d='M23 13l-6 12M23 13l6 12' stroke='%232a2a2f' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='23' cy='13' r='3.6' fill='%232a2a2f'/%3E%3C/svg%3E") center/contain no-repeat}
+  #nabi .nb-card{padding:34px 20px 58px; line-height:1.85; font-size:13px; word-break:keep-all}
+  #nabi .nb-card strong{display:block; margin-bottom:6px; font-family:"Nanum Myeongjo",serif; font-size:17px; font-weight:800; letter-spacing:-.02em; color:var(--nb-deep)}
+  #nabi .nb-card p{margin:0; padding-right:4px}
+  #nabi .nb-stamp{position:absolute; right:12px; bottom:-26px; width:80px; height:80px; display:grid; place-items:center; text-align:center; border-radius:50%;
+    border:2px solid #5f7895; color:#5f789599; background:#fbf7ee40;
+    font:800 11px/1.3 var(--f-ko); transform:rotate(12deg)}
+  #nabi .nb-stamp::before{content:""; position:absolute; inset:3px; border-radius:50%; border:1.2px solid #5f7895}
+  #nabi .nb-stamp i{opacity:.6}
+  #nabi .nb-stamp i{display:block; width:16px; height:16px; margin:0 auto 2px; background:var(--nb-paw) center/contain no-repeat}
+
+  /* 사진 */
+  #nabi .nb-log-head{display:flex; align-items:center; gap:10px; margin:58px 0 18px; font-size:10.5px; font-weight:700; letter-spacing:.22em; color:var(--nb-blue)}
+  #nabi .nb-log-head::before,#nabi .nb-log-head::after{content:""; flex:1; height:1px; background:repeating-linear-gradient(90deg,#b5c1cf 0 5px,transparent 5px 9px)}
+  #nabi .nb-gallery{display:grid; grid-template-columns:1fr 1fr; gap:16px 14px; padding:0 4px}
+  #nabi .nb-gallery figure{position:relative; margin:0; padding:7px 7px 0; background:#fff; box-shadow:0 1px 0 #d8dee6, 0 14px 22px -14px #2f354277; transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  #nabi .nb-gallery figure:nth-child(1){transform:rotate(-2.5deg)}
+  #nabi .nb-gallery figure:nth-child(2){transform:rotate(3deg) translateY(16px)}
+  #nabi .nb-gallery figure:hover{transform:rotate(0) translateY(-4px) scale(1.02); z-index:2}
+  #nabi .nb-gallery figure::before{content:""; position:absolute; z-index:2; top:-9px; left:50%; width:58px; height:18px; margin-left:-29px; background:#f0b6c0cc; transform:rotate(-4deg); box-shadow:0 1px 2px #0001}
+  #nabi .nb-gallery figure:nth-child(2)::before{background:#c9d5e2dd; transform:rotate(5deg)}
+  #nabi .nb-gallery figure::after{content:""; position:absolute; right:8px; bottom:30px; width:22px; height:22px; background:var(--nb-pawp) center/contain no-repeat; opacity:.85; transform:rotate(-18deg)}
+  #nabi .nb-gallery .ph{background:linear-gradient(160deg,#e3ebf4,#fbeef1)}
+  #nabi .nb-gallery figure:nth-child(2) .ph{background:linear-gradient(160deg,#fbeaee,#eaf0f6)}
+  #nabi .nb-gallery img{mix-blend-mode:multiply}
+  #nabi .nb-gallery figcaption{padding:8px 2px 10px; text-align:center; font-family:var(--nb-hand); font-weight:700; font-size:17px; color:var(--nb-deep); line-height:1}
+
+  /* 목걸이 이름표 */
+  #nabi .nb-tag{position:relative; width:200px; margin:120px auto 0; text-align:center}
+  #nabi .nb-tag .collar{position:absolute; left:-50px; right:-50px; top:-92px; height:80px; border:0 solid var(--nb-bow); border-bottom-width:11px; border-radius:0 0 50% 50% / 0 0 100% 100%; filter:drop-shadow(0 3px 3px #0003)}
+  #nabi .nb-tag .ring{position:absolute; left:50%; top:-20px; width:16px; height:24px; margin-left:-8px; border:3px solid #c9a24a; border-radius:50%; z-index:1}
+  #nabi .nb-tag .disc{position:relative; padding:24px 14px 20px; border-radius:50% 50% 46% 46% / 42% 42% 58% 58%; background:radial-gradient(circle at 30% 25%,#fff 0,#e5ebf1 40%,#b9c6d4); box-shadow:inset 0 0 0 4px #ffffff99, inset 0 0 0 5px #9fb0c2, 0 14px 24px -14px #2f3542aa;
+    animation:nbTag 4s ease-in-out infinite; transform-origin:50% -30px}
+  @keyframes nbTag{0%,100%{transform:rotate(-3deg)} 50%{transform:rotate(3deg)}}
+  #nabi .nb-tag .disc i{display:block; width:24px; height:24px; margin:0 auto 4px; background:var(--nb-paw) center/contain no-repeat}
+  #nabi .nb-tag b{display:block; font-family:"Playfair Display",Georgia,serif; font-style:italic; font-size:32px; line-height:1; color:var(--nb-deep)}
+  #nabi .nb-tag span{display:block; margin-top:6px; font-size:11.5px; font-weight:700; letter-spacing:.08em; color:#5a6b80}
+
+  @media (prefers-reduced-motion: reduce){
+    #nabi .nb-paws{display:none}
+    #nabi .nb-ears::before,#nabi .nb-ears::after,#nabi .nb-ears i,#nabi .nb-bow,#nabi .nb-ribbon div,#nabi .nb-bell,#nabi .nb-tag .disc{animation:none}
+  }
+
 </style>
 </head>
 <body>
@@ -531,8 +822,11 @@
     <button class="close" type="button" id="menuClose" aria-label="메뉴 닫기">✕</button>
     <p class="mtitle">HOW TO RAISE AHI</p>
     <button class="item" type="button" data-to="intro"><b>INTRODUCTION</b><span>소개</span></button>
+    <button class="item" type="button" data-to="apple-farm"><b>APPLE FARM</b><span>🍎 사과농장.</span></button>
+    <button class="item" type="button" data-to="nabi"><b>CAT SHELTER</b><span>🐾 나비보호소.</span></button>
     <button class="item" type="button" data-to="lover"><b>LOVER</b><span>연인 · 레오</span></button>
-    <button class="item" type="button" data-to="characters"><b>CHARACTERS</b><span>캐릭터 · 프롬프트</span></button>
+    <button class="item" type="button" data-to="characters"><b>OWNER CHARACTERS</b><span>오너 캐릭터 · 프롬프트</span></button>
+    <button class="item" type="button" data-to="couples"><b>COUPLES</b><span>커플 · 프롬프트</span></button>
         <span id="menuCouples" style="display:contents"></span>
     <button class="item" type="button" data-to="cp-gogyeol"><b>DREAM · GOGYEOL &amp; GOCHAN</b><span>드림 · 고결 · 고찬</span></button>
     <button class="item" type="button" data-to="thanks"><b>SPECIAL THANKS</b><span>트친</span></button>
@@ -567,7 +861,92 @@
         <a class="off" href="https://litychat.com/share/user/a54fa77c-00da-4042-bbc2-9296b1631da7" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 6.5a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01zm5 0a1.5 1.5 0 1 0 0 .01z"/></svg><span>리핀<small>바로가기</small></span></a>
         <a class="off" href="https://tikita.ai/ko/creator/TCB1M3" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 4h18v3h-7.5v13h-3V7H3z"/></svg><span>티키타<small>바로가기</small></span></a>
       </div>
-      <figure class="intro-full rv"><img src="intro_cafe.webp" alt="카페에서 딸기 케이크를 먹는 아히와 아훈" loading="lazy"></figure>
+      <figure class="intro-full rv"><img src="intro_apple_nabi.webp" alt="볼을 맞대고 브이를 하는 사과와 나비" loading="lazy"></figure>
+    </section>
+
+    <!-- 사과농장 -->
+    <section class="page sec" id="apple-farm" aria-label="사과농장">
+      <div class="farm-sky" aria-hidden="true"><i></i><i class="p"></i><i></i><i class="p"></i><i></i><i class="p"></i><i></i><i class="p"></i></div>
+      <div class="farm-wrap">
+        <header class="farm-head rv">
+          <div class="farm-awning" aria-hidden="true"></div>
+          <svg class="farm-arch" viewBox="-10 0 320 64" aria-label="AHI'S APPLE FARM · EST. 2ND GEN"><path id="afArc" d="M4 60 Q150 -14 296 60" fill="none"/><text text-anchor="middle"><textPath href="#afArc" startOffset="50%">AHI'S APPLE FARM · EST. 2ND GEN</textPath></text></svg>
+          <div class="farm-mascot" aria-hidden="true"></div>
+          <h2>Apple Farm<em>.</em></h2>
+          <span class="farm-status"><i></i>재배 재개</span>
+        </header>
+        <div class="farm-lace" aria-hidden="true"></div>
+
+        <div class="farm-ribbon" aria-hidden="true"><div>FRESH APPLE<b></b>재배 재개<b></b>유기농 아히 100%<b></b>2ND GEN<b></b>FRESH APPLE<b></b>재배 재개<b></b>유기농 아히 100%<b></b>2ND GEN<b></b></div></div>
+
+        <figure class="farm-hero rv">
+          <div class="farm-tag" aria-hidden="true">PRODUCT OF<big>사과</big>2ND GEN</div>
+          <div class="pic"><div><img src="apple_farm_01.webp" alt="양손으로 브이 포즈를 취하는 사과" loading="lazy"></div></div>
+          <figcaption>🍎 사과 · APPLE / 2세대 오너캐</figcaption>
+        </figure>
+
+        <div class="farm-note rv">
+          <strong>사과농장에 오신 것을 환영합니다.</strong>
+          <p>한때 단종되었던 사과가 지속적인 재출시 요청으로 돌아왔습니다.</p>
+          <p>현재 말티푸와 함께 오너캐로 활동 중입니다.</p>
+          <p class="farm-stamp">※ 무단<br>수확 금지.</p>
+        </div>
+
+        <div class="farm-log-head">HARVEST LOG · 수확 기록</div>
+        <div class="farm-gallery rv">
+          <figure><div class="ph"><img src="apple_farm_02.webp" alt="치맛자락을 잡고 웃는 사과" loading="lazy"></div><figcaption>APPLE / 02</figcaption></figure>
+          <figure><div class="ph"><img src="apple_farm_03.webp" alt="윙크하며 손을 내미는 사과" loading="lazy"></div><figcaption>APPLE / 03</figcaption></figure>
+        </div>
+
+        <div class="farm-sticker rv">
+          <div class="base"></div>
+          <svg class="arc" viewBox="0 0 230 180" aria-hidden="true"><path id="afStk" d="M38 98 A77 66 0 0 1 192 98" fill="none"/><text text-anchor="middle"><textPath href="#afStk" startOffset="50%">ORGANIC · FRESH</textPath></text></svg>
+          <div class="in"><i></i><b><big>100%</big>유기농 아히</b><small>APPLE FARM.</small></div>
+          <span class="peel" aria-hidden="true"></span>
+        </div>
+        <div class="sh" hidden><b>APPLE FARM</b></div>
+      </div>
+    </section>
+
+    <!-- 나비 -->
+    <section class="page sec" id="nabi" aria-label="나비보호소">
+      <div class="nb-paws" aria-hidden="true"><i></i><i class="p"></i><i class="p"></i><i></i><i></i><i class="p"></i><i class="p"></i><i></i></div>
+      <div class="nb-wrap">
+        <header class="nb-head rv">
+          <div class="nb-ears" aria-hidden="true"><i></i><i></i></div>
+          <svg class="nb-arch" viewBox="-10 0 320 60" aria-label="THE REAL AHI · EST. 1ST GEN"><path id="nbArc" d="M8 58 Q150 -10 292 58" fill="none"/><text text-anchor="middle"><textPath href="#nbArc" startOffset="50%">THE REAL AHI · EST. 1ST GEN</textPath></text></svg>
+          <svg class="nb-bow" viewBox="0 0 54 30" aria-hidden="true"><path d="M27 14C20 3 6 0 3 7s7 13 24 7zM27 14c7-11 21-14 24-7s-7 13-24 7z" fill="#2a2a2f"/><path d="M27 14l-7 14M27 14l7 14" stroke="#2a2a2f" stroke-width="3" stroke-linecap="round"/><circle cx="27" cy="14" r="4.2" fill="#2a2a2f"/><circle cx="25.6" cy="12.6" r="1.2" fill="#ffffff55"/></svg>
+          <h2>Cat Shelter<em>.</em></h2>
+          <span class="nb-pill"><i></i>내가 진짜 아히</span>
+        </header>
+        <div class="nb-lace" aria-hidden="true"></div>
+
+        <div class="nb-ribbon" aria-hidden="true"><div>NABI<b></b>내가 진짜 아히<b></b>1ST GEN<b></b>MEOW<b></b>THE REAL AHI<b></b>NABI<b></b>내가 진짜 아히<b></b>1ST GEN<b></b>MEOW<b></b>THE REAL AHI<b></b></div></div>
+
+        <figure class="nb-hero rv">
+          <span class="nb-bell" aria-hidden="true"></span>
+          <div class="win"><img src="nabi_01.webp" alt="두 손을 고양이 발처럼 들고 뾰로통한 나비" loading="lazy"></div>
+          <figcaption>🐾 나비 · NABI / 1세대 오너캐</figcaption>
+        </figure>
+
+        <div class="nb-card rv">
+          <strong>나비까지 딸려왔습니다.</strong>
+          <p>2세대 오너캐 사과를 복각하는 과정에서 1세대 오너캐 나비도 함께 출토되었습니다. 둘은 세트 상품으로, 개별 반품이 불가능합니다.</p>
+          <p class="nb-stamp"><span><i></i>진짜<br>아히</span></p>
+        </div>
+
+        <div class="nb-log-head">NAP LOG · 나비 기록</div>
+        <div class="nb-gallery rv">
+          <figure><div class="ph"><img src="nabi_02.webp" alt="쪼그려 앉아 올려다보는 나비" loading="lazy"></div><figcaption>NABI / 02</figcaption></figure>
+          <figure><div class="ph"><img src="nabi_03.webp" alt="엎드려 턱을 괴고 있는 나비" loading="lazy"></div><figcaption>NABI / 03</figcaption></figure>
+        </div>
+
+        <div class="nb-tag rv">
+          <span class="collar" aria-hidden="true"></span><span class="ring" aria-hidden="true"></span>
+          <div class="disc"><i></i><b>Nabi.</b><span>내가 진짜 아히</span></div>
+        </div>
+        <div class="sh" hidden><b>CAT SHELTER</b></div>
+      </div>
     </section>
 
     <!-- 연인 -->
@@ -590,9 +969,15 @@
 
     <!-- 캐릭터 -->
 
-    <section class="page sec" id="characters" aria-label="캐릭터">
-      <div class="sh rv"><b>CHARACTERS</b><span>캐릭터</span><p>카드를 누르면 프롬프트가 열려.</p></div>
+    <section class="page sec" id="characters" aria-label="오너 캐릭터">
+      <div class="sh rv"><b>OWNER CHARACTERS</b><span>오너 캐릭터</span><p>카드를 누르면 프롬프트가 열려.</p></div>
       <div class="chars rv" id="chars"></div>
+    </section>
+
+    <!-- 커플 -->
+    <section class="page sec" id="couples" aria-label="커플">
+      <div class="sh rv"><b>COUPLES</b><span>커플</span><p>카드를 누르면 프롬프트가 열려.</p></div>
+      <div class="chars rv" id="cpChars"></div>
     </section>
 
     <!-- 커플 -->
@@ -628,7 +1013,7 @@
         </span>
         <span class="hbf-cap">
           <span class="hbf-name"><b>허거덩</b><em>홈페이지 ↗</em></span>
-          <span class="hbf-role">연인 · 흑여우 레오의 오너</span>
+          <span class="hbf-role">남편</span>
         </span>
       </a>
       <nav class="thanks" id="thanksList" aria-label="트친 링크"></nav>
@@ -765,6 +1150,22 @@ small nose, soft jawline, small chin, 0.4::chubby cheeks::, 0.5::light pink blus
 1.6::muted gray eyes, ash-gray irises::, 1.7::narrow elongated eyes, horizontally elongated almond-shaped eyes, narrow eye opening, heavy upper eyelids::, 1.6::jet-black eyelashes, defined black upper lash line, black eye contours::, half-lidded eyes, lifeless gaze, tired eyes, subtle dark circles under eyes, slightly downturned outer eye corners,
 
 slender face, delicate masculine jawline, straight nose, slender masculine build, melancholic charm, decadent beauty</pre>
+<pre data-id="pr-nabi">girl, solo, young adult woman, cat girl, animal ears, cat ears, grey-blue cat ears with pink inner ear and fluffy white ear fur, cat tail, long fluffy grey-blue tail,
+short hair, messy bob, pale blue hair, silver-blue hair, light lavender highlights, wispy flyaway strands, ahoge, layered hair, blunt bangs, bangs over eyes, hair between eyes,
+grey eyes, blue-grey eyes, half-closed eyes, sleepy eyes, droopy eyes, thick black upper eyeliner, winged eyeliner, long eyelashes, small pupils, soft eye highlights,
+pout, :&lt;, small mouth, expressionless, sulky, blush, soft pink blush on cheeks,
+pale skin, slender,</pre>
+<pre data-id="nb-outfit">1.3::dusty blue dress, vintage dress::, ivory peter pan collar, delicate lace trim, small black velvet ribbon bow at neckline, short puff sleeves, frilled cuffs, fitted waist, flared skirt, knee-length skirt, layered ivory lace hem, small pearl buttons, black ribbon waist belt,
+white frilled ankle socks, black mary janes</pre>
+<pre data-id="pr-apple">girl, solo, 1.4::adult woman::, young adult, slender, adult proportions,
+1.2::silver hair::, long hair, 1.2::straight hair::, 1.3::blunt bangs::, 1.2::gradient hair::, 1.2::pink hair tips::, 1.2::lime green streak::, single streak in bangs,
+light green eyes, 1.4::round eyes::, 1.2::rounded almond-shaped eyes::, wide eye shape, 0.7::slightly upturned eye corners::, gentle eyes, cute face, 1.2::short face::, 1.2::short chin::, soft cheeks, gentle smile, light blush, girlish,
+red apple hairclip, hairpin,</pre>
+<pre data-id="ap-outfit">white blouse, puffy short sleeves, frilled sleeves, lace trim, frilled neckline, cream ribbon bow, neck ribbon,
+1.2::light blue corset::, satin corset, underbust corset, cross-laced front, cream lacing, glossy fabric,
+cream skirt, 1.2::tiered skirt::, frilled skirt, layered ruffles, petticoat, lace hem,
+lace choker, frilled choker,
+white frilled socks, ankle socks, light blue mary janes</pre>
 <pre data-id="pr-ruoya">1girl, solo, exceptionally beautiful woman, petite, curvy hourglass figure,
 
 1.6::long straight deep burgundy hair::, silky thick hair, hime cut, blunt straight sidelocks, sharp jaw-length side locks, 1.8::long straight bangs, full blunt bangs, thick front fringe falling naturally over forehead::, 1.6::eyebrow-length bangs, evenly cut straight fringe::,
@@ -912,27 +1313,36 @@ red lips, teeth, open mouth, smile</pre>
 
   /* ── 캐릭터 ── */
   const chars=[
+    {n:'사과', r:'돌아온 대표 오너캐', badge:'돌아온 대표 오너캐', img:'apple_wide2.webp', wide:true, p:'pr-apple', tabs:[['기본','pr-apple'],['의상','ap-outfit']]},
     {n:'아히', r:'대표 오너캐', img:'ahi_dog_card.webp', p:'pr-ahi-dog', tabs:[['기본','pr-ahi-dog'],['네거티브','ng-ahi-dog']]},
     {n:'아훈', r:'대표 오너캐', img:'ahun_card3.webp', p:'pr-ahun', tabs:[['기본','pr-ahun'],['네거티브','ng-ahun']]},
-    {n:'구세주', r:'CHARACTER', img:'guseju_card.webp', p:'pr-guseju'},
-    {n:'서유청', r:'CHARACTER · 청포도', img:'seoyucheong_card2.webp', p:'pr-seoyucheong'},
-    {n:'차이리', r:'드림 · 백호팀 소위', img:'chairi_card.webp', p:'pr-chairi'},
-    {n:'츠바키 레이', r:'드림 · 전투지원팀 하사', img:'rei_card.webp', p:'pr-rei'},
-    {n:'문제하', r:'자관 · 자낮찐따집착남', img:'munjeha_card.webp', p:'pr-munjeha'},
-    {n:'루오야', r:'자관 · 중국 마피아 보스', img:'ruoya_card.webp', p:'pr-ruoya', tabs:[['기본','pr-ruoya'],['의상','ry-outfit']]},
-    {n:'월하', r:'드림 · 양의 신', img:'wolha.webp', p:'pr-wolha'},
-    {n:'이령', r:'드림 · 양의 신부', img:'iryeong.webp', p:'pr-iryeong', tabs:[['기본','pr-iryeong'],['의상','iy-outfit']]},
-    {n:'토우마', r:'자관 · 도깨비', img:'touma_card.webp', p:'pr-touma'},
-    {n:'에이', r:'자관 · 네코마타', img:'ahi_card2.webp', p:'nk-base', tabs:[['기본','nk-base'],['의상','nk-outfit'],['특수연출','nk-special']]}
+    {n:'나비', r:'내가 진짜 아히', badge:'내가 진짜 아히', badgeLeft:true, img:'nabi_wide.webp', wide:true, p:'pr-nabi', tabs:[['기본','pr-nabi'],['의상','nb-outfit']]},
+    {n:'구세주', grp:'번외', r:'번외 · 커플 아님', img:'guseju_card.webp', p:'pr-guseju'},
+    {n:'서유청', grp:'번외', r:'번외 · 커플 아님', img:'seoyucheong_card2.webp', p:'pr-seoyucheong'},
+    {n:'차이리', cp:1, ck:'드림', badge:'드림캐', bt:'드림', r:'드림캐 · 백호팀 소위', img:'chairi_card.webp', p:'pr-chairi'},
+    {n:'츠바키 레이', cp:1, badge:'드림주', bt:'드림', r:'드림주 · 전투지원팀 하사', img:'rei_card.webp', p:'pr-rei'},
+    {n:'문제하', cp:2, ck:'자관', badge:'앤캐', bt:'자관', r:'앤캐 · 자낮찐따집착남', img:'munjeha_card.webp', p:'pr-munjeha'},
+    {n:'루오야', cp:2, badge:'자캐', bt:'자관', r:'자캐 · 중국 마피아 보스', img:'ruoya_card.webp', p:'pr-ruoya', tabs:[['기본','pr-ruoya'],['의상','ry-outfit']]},
+    {n:'월하', cp:3, ck:'드림', badge:'드림캐', bt:'드림', r:'드림캐 · 양의 신', img:'wolha.webp', p:'pr-wolha'},
+    {n:'이령', cp:3, badge:'드림주', bt:'드림', r:'드림주 · 양의 신부', img:'iryeong.webp', p:'pr-iryeong', tabs:[['기본','pr-iryeong'],['의상','iy-outfit']]},
+    {n:'토우마', cp:4, ck:'자관', badge:'앤캐', bt:'자관', r:'앤캐 · 도깨비', img:'touma_card.webp', p:'pr-touma'},
+    {n:'에이', cp:4, badge:'자캐', bt:'자관', r:'자캐 · 네코마타', img:'ahi_card2.webp', p:'nk-base', tabs:[['기본','nk-base'],['의상','nk-outfit'],['특수연출','nk-special']]}
   ];
-  $('#chars').innerHTML=chars.map((c,i)=>`<button class="ch" type="button" data-i="${i}" aria-label="${c.n} 프롬프트 보기"><img src="${c.img}" alt="" loading="lazy">${c.r&&c.r.split(' · ')[0]==='대표 오너캐'?`<span class="badge" data-t="${c.r.split(' · ')[0]}">${c.r.split(' · ')[0]}</span>`:''}<span class="num">${String(i+1).padStart(2,'0')}</span><span class="info"><b>${c.n}</b>${c.p?'<span class="more">PROMPT ＋</span>':''}</span></button>`).join('');
+  const card=(c,i)=>`<button class="ch${c.wide?' wide':''}${c.badgeLeft?' bl':''}" type="button" data-i="${i}" aria-label="${c.n} 프롬프트 보기"><img src="${c.img}" alt="" loading="lazy">${c.badge?`<span class="badge" data-t="${c.bt||'대표 오너캐'}">${c.badge}</span>`:c.r&&c.r.split(' · ')[0]==='대표 오너캐'?`<span class="badge" data-t="${c.r.split(' · ')[0]}">${c.r.split(' · ')[0]}</span>`:''}<span class="num">${String(i+1).padStart(2,'0')}</span><span class="info"><b>${c.n}</b>${c.note?`<span class="note">${c.note}</span>`:''}${c.p?'<span class="more">PROMPT ＋</span>':''}</span></button>`;
+  let chHTML='', cpHTML='';
+  for(let i=0;i<chars.length;i++){ const c=chars[i], d=chars[i+1];
+    if(c.cp && d && d.cp===c.cp){ cpHTML+=`<div class="cp-pair" data-k="${c.ck||''}"><span class="cp-ribbon">${c.ck||'COUPLE'}</span><div class="cp-cards">${card(c,i)}${card(d,i+1)}</div></div>`; i++; }
+    else if(c.grp && d && d.grp===c.grp){ chHTML+=`<div class="ex-box"><span class="ex-ribbon">${c.grp}</span><div class="cp-cards">${card(c,i)}${card(d,i+1)}</div><p class="ex-warn" aria-label="커플 아님"><span><em aria-hidden="true">⚠ 커플 아님<i></i>⚠ 커플 아님<i></i>⚠ 커플 아님<i></i>⚠ 커플 아님<i></i>⚠ 커플 아님<i></i>⚠ 커플 아님<i></i>⚠ 커플 아님<i></i>⚠ 커플 아님<i></i></em></span></p></div>`; i++; }
+    else chHTML+=card(c,i); }
+  $('#chars').innerHTML=chHTML; $('#cpChars').innerHTML=cpHTML;
+  ['#chars','#cpChars'].forEach(id=>$(id).querySelectorAll('.num').forEach((n,k)=>n.textContent=String(k+1).padStart(2,'0')));
   const veil=$('#veil'), sheet=$('#sheet'), shPre=$('#shPre'), shTabs=$('#shTabs'), shCopy=$('#shCopy'); let opener=null;
   const openSheet=(c,btn)=>{ opener=btn; $('#shName').textContent=c.n; $('#shRole').textContent=c.r;
     const tabs=c.tabs||[['PROMPT',c.p]].concat(c.g?[['NEGATIVE',c.g]]:[]);
     shTabs.innerHTML=tabs.map((t,k)=>`<button class="tab${k?'':' on'}" type="button" data-k="${t[1]}">${t[0]}</button>`).join('');
     shPre.textContent=P[c.p]; shPre.parentElement.scrollTop=0; veil.classList.add('on'); sheet.classList.add('on'); setTimeout(()=>$('#shClose').focus(),300); };
   const closeSheet=()=>{ veil.classList.remove('on'); sheet.classList.remove('on'); if(opener) opener.focus({preventScroll:true}); };
-  $('#chars').addEventListener('click',e=>{ const b=e.target.closest('.ch'); if(b && chars[+b.dataset.i].p) openSheet(chars[+b.dataset.i],b); });
+  ['#chars','#cpChars'].forEach(id=>$(id).addEventListener('click',e=>{ const b=e.target.closest('.ch'); if(b && chars[+b.dataset.i].p) openSheet(chars[+b.dataset.i],b); }));
   shTabs.addEventListener('click',e=>{ const t=e.target.closest('.tab'); if(!t) return; shTabs.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===t)); shPre.textContent=P[t.dataset.k]; shPre.parentElement.scrollTop=0; });
   veil.addEventListener('click',closeSheet); $('#shClose').addEventListener('click',closeSheet);
   shCopy.addEventListener('click',async()=>{
